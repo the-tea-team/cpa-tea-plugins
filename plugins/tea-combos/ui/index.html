@@ -6,245 +6,322 @@
 <title>Tea Combos</title>
 <style>
 :root {
-  color-scheme: light dark;
-  --page-bg: Canvas;
-  --page-fg: CanvasText;
-  --muted-fg: GrayText;
-  --panel-bg: Canvas;
-  --panel-border: ButtonBorder;
-  --field-bg: Field;
-  --field-fg: FieldText;
-  --accent: LinkText;
-  --danger: Mark;
-  --radius: 6px;
+  color-scheme: dark;
+  --bg: #0d0f12; --panel: #14171c; --panel2: #191d23; --line: #242a32; --line2: #2e353f;
+  --fg: #e7eaee; --mute: #8b94a1; --dim: #5d6672;
+  --accent: #3ccfa6; --accent-dim: rgba(60, 207, 166, .12); --accent-fg: #06261d;
+  --warn: #f2c14e; --warn-dim: rgba(242, 193, 78, .10); --bad: #ef6b6b; --bad-dim: rgba(239, 107, 107, .10);
+  --p1: #e0905a; --p2: #7aa7ff; --p3: #c58af9; --p4: #5fd0e0; --p5: #b8d86b; --p6: #f08fb0;
+  --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --radius: 10px;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --page-bg: Canvas;
-    --page-fg: CanvasText;
-    --panel-bg: Canvas;
-    --panel-border: ButtonBorder;
-    --field-bg: Field;
-    --field-fg: FieldText;
+    color-scheme: light;
+    --bg: #f6f7f9; --panel: #ffffff; --panel2: #f1f3f6; --line: #e3e6eb; --line2: #d3d8df;
+    --fg: #15191e; --mute: #5b6470; --dim: #8a929d;
+    --accent: #138a6b; --accent-dim: rgba(19, 138, 107, .10); --accent-fg: #ffffff;
+    --warn: #a86b00; --warn-dim: rgba(168, 107, 0, .08); --bad: #c23b3b; --bad-dim: rgba(194, 59, 59, .08);
   }
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 16px;
-  background: var(--page-bg, Canvas);
-  color: var(--page-fg, CanvasText);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 14px;
-  line-height: 1.45;
-}
-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-block-end: 12px;
-}
-h1 { font-size: 1.25rem; margin: 0; }
-h2 { font-size: 1rem; margin: 0 0 8px; }
-p { margin: 0 0 8px; }
-.muted { color: var(--muted-fg, GrayText); }
-.panel {
-  border: 1px solid var(--panel-border, ButtonBorder);
-  border-radius: var(--radius, 6px);
-  padding: 12px;
-  margin-block-end: 12px;
-  background: var(--panel-bg, Canvas);
-}
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block-end: 12px; }
-button {
-  font: inherit;
-  padding: 5px 10px;
-  border: 1px solid var(--panel-border, ButtonBorder);
-  border-radius: var(--radius, 6px);
-  background: ButtonFace;
-  color: ButtonText;
-  cursor: pointer;
-}
-button[disabled] { opacity: 0.55; cursor: not-allowed; }
-button.primary { background: Highlight; color: HighlightText; border-color: Highlight; }
-button.danger { color: var(--danger, Mark); }
-button.small { padding: 2px 7px; font-size: 0.85em; }
-:focus-visible { outline: 2px solid var(--accent, LinkText); outline-offset: 2px; }
-label { display: block; margin-block-end: 8px; }
-label > span { display: block; font-weight: 600; margin-block-end: 3px; }
-input[type="text"], input[type="password"], input[type="number"], select {
-  font: inherit;
-  width: 100%;
-  max-width: 420px;
-  padding: 5px 7px;
-  border: 1px solid var(--panel-border, ButtonBorder);
-  border-radius: var(--radius, 6px);
-  background: var(--field-bg, Field);
-  color: var(--field-fg, FieldText);
-}
-input[type="checkbox"] { inline-size: 1rem; block-size: 1rem; vertical-align: middle; }
-.check { display: flex; gap: 7px; align-items: center; }
-.check > span { margin: 0; font-weight: 600; }
-.notice { margin-block-end: 10px; padding: 8px 10px; border-radius: var(--radius, 6px); border: 1px solid var(--panel-border, ButtonBorder); }
-.notice[data-tone="error"] { border-color: var(--danger, Mark); color: var(--danger, Mark); }
-.notice[data-tone="success"] { border-color: var(--accent, LinkText); }
-fieldset {
-  border: 1px solid var(--panel-border, ButtonBorder);
-  border-radius: var(--radius, 6px);
-  padding: 10px;
-  margin: 0 0 10px;
-}
-caption { text-align: start; padding-block-end: 6px; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: start; padding: 6px 8px; border-block-end: 1px solid var(--panel-border, ButtonBorder); vertical-align: top; }
-th { font-weight: 600; }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.member {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 8px;
-  align-items: end;
-  margin-block-end: 10px;
-  padding: 8px;
-  border: 1px solid var(--panel-border, ButtonBorder);
-  border-radius: var(--radius, 6px);
-}
-.member label { margin-block-end: 0; }
-.member .hint { display: block; font-weight: 400; font-size: 0.85em; color: var(--muted-fg, GrayText); }
-.member .member-actions { display: flex; gap: 4px; padding-block-end: 1px; }
-.member-line { margin-block-end: 4px; }
-.editor-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-block-start: 12px; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 20px 24px 0; }
 [hidden] { display: none !important; }
-.header-desc { flex: 1 1 16rem; min-width: 0; white-space: normal; overflow-wrap: break-word; }
-@media (max-width: 640px) {
-  .member { grid-template-columns: 1fr; }
-  .member .member-actions { flex-wrap: wrap; }
-  header { display: block; }
-  header .header-desc { display: block; margin-block-start: 4px; }
-  .table-wrap { overflow-x: visible; }
-  table, tbody, tr, td { display: block; width: 100%; }
-  thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  caption { display: block; }
-  tr { border: 1px solid var(--panel-border, ButtonBorder); border-radius: var(--radius, 6px); padding: 4px 10px; margin-block-end: 10px; }
-  td { padding: 6px 0; overflow-wrap: anywhere; }
-  td:last-child { border-block-end: 0; }
-  td::before { content: attr(data-label); display: block; font-size: 0.85em; font-weight: 600; color: var(--muted-fg, GrayText); overflow-wrap: normal; }
+h1, h2 { margin: 0; font-weight: 600; }
+h1 { font-size: 20px; letter-spacing: -.01em; }
+h2 { font-size: 15px; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.mute { color: var(--mute); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line2); background: var(--panel2); white-space: nowrap; }
+.btn:hover { border-color: var(--dim); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.btn.primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--bad); background: transparent; border-color: transparent; }
+.btn.danger:hover { border-color: var(--bad); }
+.btn.small { height: 28px; padding: 0 10px; font-size: 13px; }
+.btn:disabled { opacity: .4; cursor: default; }
+.iconbtn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--mute); }
+.iconbtn:hover { color: var(--fg); border-color: var(--line2); }
+
+input[type=text], input[type=search], input[type=password], input[type=number], select {
+  height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line2); background: var(--bg); min-width: 0; width: 100%;
+}
+input:disabled, select:disabled { opacity: .5; }
+select { appearance: none; padding-right: 28px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px; background-size: 5px 5px; background-repeat: no-repeat; }
+
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.top .sub { margin: 2px 0 0; color: var(--mute); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.menu { position: relative; }
+.menu summary { list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-pop { position: absolute; right: 0; top: 38px; z-index: 30; min-width: 210px; padding: 6px; border-radius: 10px; border: 1px solid var(--line2); background: var(--panel); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+.menu-pop button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 7px; border: 0; background: transparent; }
+.menu-pop button:hover { background: var(--panel2); }
+
+.notice { padding: 10px 12px; border-radius: 9px; margin-bottom: 14px; border: 1px solid var(--bad); background: var(--bad-dim); overflow-wrap: anywhere; }
+.notice[data-tone=success] { border-color: var(--accent); background: var(--accent-dim); }
+
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+.side { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 24px); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { height: 26px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line2); background: transparent; color: var(--mute); font-size: 12.5px; }
+.chip[aria-pressed=true] { color: var(--fg); border-color: var(--accent); background: var(--accent-dim); }
+.list { overflow: auto; padding-bottom: 12px; }
+.group { margin: 12px 4px 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px; border: 1px solid transparent; background: transparent; }
+.row:hover { background: var(--panel); }
+.row[aria-current=true] { background: var(--panel); border-color: var(--line2); }
+.row .ico { width: 28px; height: 24px; flex: none; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--panel2); color: var(--mute); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
+.row .txt { min-width: 0; flex: 1; }
+.row .nm { font-family: var(--mono); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.row .meta { font-size: 12px; color: var(--mute); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.off .nm { color: var(--dim); text-decoration: line-through; }
+.sync { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.sync.ok { background: var(--accent); }
+.sync.diff { background: var(--warn); }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; }
+.card > .hint { margin: 2px 0 12px; color: var(--mute); }
+.placeholder { padding: 60px 20px; text-align: center; color: var(--mute); border: 1px dashed var(--line2); border-radius: var(--radius); }
+
+.dhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.dhead h2 { font-family: var(--mono); font-size: 19px; }
+.dhead .sp { flex: 1; }
+.pill { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--line2); color: var(--mute); font-weight: 500; vertical-align: middle; }
+.pill.on { color: var(--accent); border-color: var(--accent); }
+.pill.off { color: var(--bad); border-color: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.stat .k { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.stat .v { font-weight: 600; margin-top: 4px; }
+.stat .d { font-size: 12.5px; color: var(--mute); margin-top: 2px; }
+.banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-radius: var(--radius); border: 1px solid var(--warn); background: var(--warn-dim); margin-bottom: 14px; }
+.banner.ok { border-color: var(--line2); background: var(--panel); }
+.banner .sp { flex: 1; min-width: 200px; }
+
+.mlist { display: flex; flex-direction: column; }
+.mcard { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.mcard .num { width: 24px; height: 24px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--panel2); color: var(--mute); font-size: 12px; font-weight: 600; }
+.mcard .body { min-width: 0; flex: 1; }
+.mcard .model { font-family: var(--mono); font-size: 13.5px; overflow-wrap: anywhere; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 6px; background: var(--panel2); color: var(--mute); border: 1px solid var(--line); }
+.tag.warn { color: var(--warn); border-color: var(--warn); background: var(--warn-dim); }
+.tag.accent { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+.prov { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mute); margin-right: 2px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.c1 { background: var(--p1); } .dot.c2 { background: var(--p2); } .dot.c3 { background: var(--p3); }
+.dot.c4 { background: var(--p4); } .dot.c5 { background: var(--p5); } .dot.c6 { background: var(--p6); } .dot.c0 { background: var(--dim); }
+.arrow { padding: 4px 0 4px 26px; font-size: 12px; color: var(--dim); display: flex; align-items: center; gap: 10px; }
+.arrow::before { content: ""; width: 1px; height: 22px; background: var(--line2); }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.share { height: 4px; border-radius: 4px; background: var(--panel2); margin-top: 8px; overflow: hidden; }
+.share > span { display: block; height: 100%; background: var(--accent); }
+.sublabel { margin: 14px 0 8px; font-size: 12px; color: var(--mute); }
+details.raw { margin-top: 4px; }
+details.raw summary { cursor: pointer; color: var(--mute); font-size: 13px; }
+pre { margin: 10px 0 0; padding: 12px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); overflow: auto; font-family: var(--mono); font-size: 12.5px; white-space: pre; }
+
+.crumb { font-size: 13px; color: var(--mute); margin-bottom: 4px; }
+.crumb button { border: 0; background: none; padding: 0; color: var(--mute); text-decoration: underline; }
+.ehead { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ehead h2 { font-size: 19px; font-family: var(--mono); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.field > .lbl { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+.help { font-size: 12.5px; color: var(--mute); margin-top: 5px; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; position: relative; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track { width: 36px; height: 20px; border-radius: 99px; background: var(--line2); position: relative; flex: none; transition: background .15s; }
+.switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.tile { text-align: left; padding: 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--bg); }
+.tile .t { font-weight: 600; }
+.tile .d { font-size: 12.5px; color: var(--mute); margin-top: 3px; }
+.tile[aria-pressed=true] { border-color: var(--accent); background: var(--accent-dim); }
+.pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.pills button { height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line2); background: transparent; color: var(--mute); font-size: 12.5px; }
+.pills button[aria-pressed=true] { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+.pills button:disabled { opacity: .4; cursor: default; }
+.ttlrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.ttlrow input { width: 110px; }
+
+.member { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); margin-bottom: 8px; }
+.member.dragging { opacity: .4; }
+.member.drop-before { box-shadow: 0 -2px 0 var(--accent); }
+.member.drop-after { box-shadow: 0 2px 0 var(--accent); }
+.mrow { display: grid; grid-template-columns: 16px 22px minmax(180px, 2.2fr) minmax(110px, 1fr) minmax(104px, .8fr) minmax(150px, 1.4fr) 68px 28px; gap: 8px; align-items: center; padding: 8px 10px; }
+.grip { cursor: grab; color: var(--dim); font-size: 14px; text-align: center; user-select: none; letter-spacing: -2px; }
+.order { width: 22px; height: 22px; border-radius: 50%; background: var(--panel2); color: var(--mute); font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.picker { position: relative; min-width: 0; }
+.picker input { font-family: var(--mono); font-size: 13px; }
+.pop { position: absolute; left: 0; top: 38px; z-index: 40; width: max(100%, 320px); max-height: 320px; overflow: auto; padding: 6px; border-radius: 10px; border: 1px solid var(--line2); background: var(--panel); box-shadow: 0 14px 34px rgba(0, 0, 0, .4); }
+.pop .pg { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); padding: 8px 8px 4px; display: flex; align-items: center; gap: 6px; }
+.pop .it { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 6px 8px; border-radius: 6px; font-family: var(--mono); font-size: 13px; }
+.pop .it:hover, .pop .it[aria-selected=true] { background: var(--accent-dim); }
+.pop .none { padding: 8px; color: var(--mute); font-size: 13px; }
+.more { width: 68px; height: 30px; padding: 0 8px; border-radius: 7px; font-size: 12.5px; color: var(--mute); border: 1px solid var(--line2); background: transparent; white-space: nowrap; }
+.more[aria-expanded=true] { color: var(--fg); border-color: var(--dim); }
+.mtags { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 10px 8px 56px; }
+.mtags:empty { display: none; }
+.adv { border-top: 1px solid var(--line); padding: 12px 14px 14px 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.adv .full { grid-column: 1 / -1; margin-top: -4px; }
+.moves { display: flex; gap: 8px; }
+.addm { width: 100%; height: 38px; border-radius: 10px; border: 1px dashed var(--line2); background: transparent; color: var(--mute); }
+.addm:hover { color: var(--fg); border-color: var(--dim); }
+
+.foot { position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 0 16px; margin-top: 4px; background: linear-gradient(to bottom, transparent, var(--bg) 14px); }
+.foot .status { flex: 1; min-width: 220px; font-size: 13px; }
+.foot .status.bad { color: var(--warn); }
+.foot .status.ok { color: var(--mute); }
+.spacer { height: 12px; }
+
+.keycard { max-width: 520px; margin: 40px auto; }
+.keycard form { display: flex; gap: 8px; margin-top: 12px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; max-height: none; }
+  .list { max-height: 260px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mrow { grid-template-columns: 16px 22px minmax(0, 1fr) 28px; }
+  .mrow > .member-provider, .mrow > .member-role, .mrow > .member-account-pool, .mrow > .more { grid-column: 3 / 4; }
+  .adv, .mtags { padding-left: 14px; }
+  .adv, .grid2 { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
-<header>
-  <h1>Tea Combos</h1>
-  <span class="muted header-desc">Named model combos served by this plugin</span>
-</header>
 
-<section id="key-panel" class="panel" aria-labelledby="key-heading">
+<p id="fatal" class="notice" role="alert" hidden></p>
+
+<section id="key-panel" class="card keycard" aria-labelledby="key-heading" hidden>
   <h2 id="key-heading">Management key</h2>
-  <p class="muted">Paste the management secret key of this CPA instance. When this page is opened inside CPA-Manager-Plus, paste its Admin Key instead. It is kept in this browser only and sent as a bearer token on same-origin requests to the management API.</p>
-  <div id="key-error" class="notice" data-tone="error" role="alert" hidden></div>
+  <p class="mute">Paste this CPA instance's management key. Inside CPA-Manager-Plus, that is its Admin Key. It stays in this browser and is only sent to this server's management API.</p>
+  <div id="key-error" class="notice" role="alert" hidden></div>
   <form id="key-form" autocomplete="off">
-    <label for="key-input">
-      <span>Secret key</span>
-      <input id="key-input" name="key" type="password" required autocomplete="current-password">
-    </label>
-    <div class="editor-actions">
-      <button type="submit" class="primary">Save key</button>
-    </div>
+    <input id="key-input" name="key" type="password" required autocomplete="current-password" aria-label="Management key">
+    <button type="submit" class="btn primary">Unlock</button>
   </form>
 </section>
 
 <div id="app" hidden>
-  <div class="toolbar">
-    <button type="button" id="new-combo">New combo</button>
-    <button type="button" id="refresh">Refresh</button>
-    <button type="button" id="forget-key">Forget key</button>
-  </div>
+  <header class="top">
+    <div>
+      <h1>Tea Combos</h1>
+      <p class="sub">Named models that route each request to one of their members.</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="refresh" class="btn ghost">Refresh</button>
+      <details class="menu" id="menu">
+        <summary class="btn ghost" aria-label="More actions">More</summary>
+        <div class="menu-pop"><button type="button" id="forget-key">Forget management key</button></div>
+      </details>
+      <button type="button" id="new-combo" class="btn primary">+ New combo</button>
+    </div>
+  </header>
 
   <div id="notice" class="notice" role="alert" aria-live="polite" hidden></div>
 
-  <section class="panel" aria-labelledby="list-heading">
-    <h2 id="list-heading">Combos</h2>
-    <p id="loading" class="muted" hidden>Loading…</p>
-    <p id="empty-state" class="muted" hidden>No combos yet</p>
-    <div id="table-wrap" class="table-wrap" hidden>
-      <table>
-        <caption class="muted">Configured combos and how requests are spread across their members</caption>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Member strategy</th>
-            <th scope="col">Account strategy</th>
-            <th scope="col">Members</th>
-            <th scope="col">Affinity</th>
-            <th scope="col">Enabled</th>
-            <th scope="col">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="combo-rows"></tbody>
-      </table>
-    </div>
-  </section>
+  <div class="layout">
+    <aside class="side" aria-label="Combos">
+      <input id="search" type="search" placeholder="Search combos or models   /" aria-label="Search combos or models">
+      <div id="filters" class="chips" role="group" aria-label="Filter"></div>
+      <p id="loading" class="mute" hidden>Loading…</p>
+      <p id="empty-state" class="mute" hidden>No combos yet. Create one with + New combo.</p>
+      <nav id="combo-list" class="list"></nav>
+    </aside>
 
-  <section id="editor-panel" class="panel" hidden aria-labelledby="editor-heading">
-    <h2 id="editor-heading">New combo</h2>
-    <div id="editor-error" class="notice" data-tone="error" role="alert" hidden></div>
-    <form id="combo-form" autocomplete="off">
-      <label for="combo-name">
-        <span>Name</span>
-        <input id="combo-name" name="name" type="text" required>
-      </label>
-      <label for="combo-strategy">
-        <span>Member strategy</span>
-        <select id="combo-strategy" name="strategy">
-          <option value="round-robin">round-robin</option>
-          <option value="failover">failover</option>
-          <option value="weighted-round-robin">weighted-round-robin</option>
-          <option value="quota-aware-round-robin">quota-aware-round-robin</option>
-        </select>
-      </label>
+    <main>
+      <section id="placeholder" class="placeholder">Pick a combo on the left to see how it routes.</section>
+      <section id="detail" hidden></section>
 
-      <label for="combo-account-strategy">
-        <span>Account strategy</span>
-        <select id="combo-account-strategy" name="accountStrategy">
-          <option value="inherit">inherit</option>
-          <option value="round-robin">round-robin</option>
-          <option value="quota-aware-round-robin">quota-aware-round-robin</option>
-        </select>
-      </label>
-      <p class="muted">Member strategy chooses which member handles a request. Account strategy is separate: it chooses which credential a member is pinned to. inherit leaves account choice to CPA core (no pin); the other two pin accounts and need an accountPool on every member that uses them. A member can override the combo account strategy. quotaPool is an observation pool for scoring only; it never grants or limits account eligibility.</p>
-      <fieldset>
-        <legend>Members</legend>
-        <p class="muted">Members are tried in this order (round-robin rotates the starting point).</p>
-        <div id="members"></div>
-        <button type="button" id="add-member">Add member</button>
-      </fieldset>
+      <section id="editor-panel" hidden aria-labelledby="editor-heading">
+        <div class="crumb"><button type="button" id="crumb-back">Combos</button> / <span id="crumb-mode">edit</span></div>
+        <div class="ehead"><h2 id="editor-heading">New combo</h2></div>
+        <div id="editor-error" class="notice" role="alert" hidden></div>
+        <form id="combo-form" autocomplete="off" novalidate>
+          <div class="card">
+            <h2>Basics</h2>
+            <p class="hint">Clients call this name like any model id.</p>
+            <div class="grid2">
+              <div class="field">
+                <label class="lbl" for="combo-name">Name</label>
+                <input id="combo-name" name="name" type="text" class="mono" required spellcheck="false">
+                <div class="help" id="name-help">Letters, digits, dashes, dots and slashes. A prefix like anthropic/ makes a mirror of the combo with the same base name.</div>
+              </div>
+              <div class="field">
+                <span class="lbl">Status</span>
+                <label class="switch"><input id="combo-enabled" name="enabled" type="checkbox" checked><span class="track"></span><span id="enabled-label">Enabled. Listed in /v1/models.</span></label>
+              </div>
+            </div>
+          </div>
 
-      <label class="check" for="combo-affinity">
-        <input id="combo-affinity" name="sessionAffinity" type="checkbox" checked>
-        <span>Session affinity</span>
-      </label>
-      <label for="combo-ttl">
-        <span>Affinity TTL (blank for default, for example 1h)</span>
-        <input id="combo-ttl" name="ttl" type="text" placeholder="1h">
-      </label>
-      <label class="check" for="combo-enabled">
-        <input id="combo-enabled" name="enabled" type="checkbox" checked>
-        <span>Enabled</span>
-      </label>
+          <div class="card">
+            <h2>How requests pick a member</h2>
+            <p class="hint">The member list below adapts to the strategy.</p>
+            <div id="strategy-tiles" class="tiles" role="group" aria-label="Member strategy"></div>
+            <div class="grid2">
+              <div class="field">
+                <label class="lbl" for="combo-account-strategy">Account strategy</label>
+                <select id="combo-account-strategy" name="accountStrategy">
+                  <option value="inherit">CPA default (no account pinning)</option>
+                  <option value="round-robin">Round-robin across the pool's accounts</option>
+                  <option value="quota-aware-round-robin">Quota-aware across the pool's accounts</option>
+                </select>
+                <div class="help">Picks the account inside a member's pool. Members can override it.</div>
+              </div>
+              <div class="field">
+                <span class="lbl">Session affinity</span>
+                <label class="switch"><input id="combo-affinity" name="sessionAffinity" type="checkbox" checked><span class="track"></span><span>Keep a conversation on the member that served it</span></label>
+                <div class="ttlrow">
+                  <span class="mute">for</span>
+                  <div id="ttl-pills" class="pills" role="group" aria-label="Affinity duration"></div>
+                  <input id="combo-ttl" name="ttl" type="text" class="mono" placeholder="e.g. 90m" aria-label="Custom affinity duration" hidden>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      <div class="editor-actions">
-        <button type="submit" id="save-combo" class="primary">Save</button>
-        <button type="button" id="delete-combo" class="danger" hidden>Delete</button>
-        <button type="button" id="cancel-edit">Cancel</button>
-      </div>
-    </form>
-  </section>
+          <div class="card">
+            <h2>Members <span id="member-count" class="pill">0</span></h2>
+            <p class="hint" id="members-hint"></p>
+            <div id="members"></div>
+            <button type="button" id="add-member" class="addm">+ Add member</button>
+          </div>
+
+          <div id="mirror-sync" class="banner ok" hidden>
+            <label class="switch"><input id="mirror-apply" type="checkbox"><span class="track"></span></label>
+            <span class="sp" id="mirror-text"></span>
+          </div>
+
+          <details class="raw" id="json-preview">
+            <summary>Preview the JSON that will be saved</summary>
+            <pre id="json-pre"></pre>
+          </details>
+          <div class="spacer"></div>
+
+          <div class="foot">
+            <span id="form-status" class="status ok" role="status" aria-live="polite"></span>
+            <button type="button" id="delete-combo" class="btn danger" hidden>Delete</button>
+            <button type="button" id="cancel-edit" class="btn">Cancel</button>
+            <button type="submit" id="save-combo" class="btn primary">Save</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
 </div>
-
-<p id="fatal" class="notice" data-tone="error" role="alert" hidden></p>
 
 <script>
 (function () {
@@ -252,16 +329,39 @@ th { font-weight: 600; }
 
   var STORAGE_KEY = "tea-combos.management-key";
   var MARKER = "/resource/plugins/";
+  var SAME = "__same__";
+  var STRATEGIES = [
+    ["failover", "Failover", "Top to bottom. The next member runs only when one fails.", "FO"],
+    ["round-robin", "Round-robin", "Even rotation across members.", "RR"],
+    ["quota-aware-round-robin", "Quota-aware", "Rotation weighted by remaining quota.", "QA"],
+    ["weighted-round-robin", "Weighted", "Fixed traffic split by member weight.", "WT"]
+  ];
+  var STRATEGY_HINT = {
+    "failover": "Tried top to bottom. Drag the handle to reorder.",
+    "round-robin": "Each request starts at the next member. Fallback members run only when every primary fails.",
+    "quota-aware-round-robin": "Requests favour members whose pool has the most quota left. Fallback members run only when every primary fails.",
+    "weighted-round-robin": "Traffic splits by weight (blank weight = 1). Fallback members run only when every primary fails."
+  };
+  var ACCOUNT_LABEL = {
+    "": "CPA default", "inherit": "CPA default",
+    "round-robin": "Round-robin in pool", "quota-aware-round-robin": "Quota-aware in pool"
+  };
+  var TTL_PRESETS = [["15m", "15m"], ["", "1h (default)"], ["4h", "4h"], ["24h", "24h"]];
 
   var key = "";
   var apiBase = "";
   var combos = [];
+  var selected = null;
+  var filter = "all";
   var editingName = null;
   var editingCombo = null;
+  var strategy = "failover";
+  var ttlCustom = false;
   var busy = false;
   var targets = null;
   var targetsPending = false;
   var targetsGeneration = 0;
+  var dragRow = null;
 
   var el = {
     keyPanel: document.getElementById("key-panel"),
@@ -272,23 +372,101 @@ th { font-weight: 600; }
     notice: document.getElementById("notice"),
     loading: document.getElementById("loading"),
     empty: document.getElementById("empty-state"),
-    tableWrap: document.getElementById("table-wrap"),
-    rows: document.getElementById("combo-rows"),
+    list: document.getElementById("combo-list"),
+    search: document.getElementById("search"),
+    filters: document.getElementById("filters"),
+    placeholder: document.getElementById("placeholder"),
+    detail: document.getElementById("detail"),
     editorPanel: document.getElementById("editor-panel"),
     editorHeading: document.getElementById("editor-heading"),
+    crumbMode: document.getElementById("crumb-mode"),
     editorError: document.getElementById("editor-error"),
     form: document.getElementById("combo-form"),
     name: document.getElementById("combo-name"),
-    strategy: document.getElementById("combo-strategy"),
+    nameHelp: document.getElementById("name-help"),
+    tiles: document.getElementById("strategy-tiles"),
     accountStrategy: document.getElementById("combo-account-strategy"),
     members: document.getElementById("members"),
+    memberCount: document.getElementById("member-count"),
+    membersHint: document.getElementById("members-hint"),
     affinity: document.getElementById("combo-affinity"),
+    ttlPills: document.getElementById("ttl-pills"),
     ttl: document.getElementById("combo-ttl"),
     enabled: document.getElementById("combo-enabled"),
+    enabledLabel: document.getElementById("enabled-label"),
+    mirrorSync: document.getElementById("mirror-sync"),
+    mirrorApply: document.getElementById("mirror-apply"),
+    mirrorText: document.getElementById("mirror-text"),
+    jsonPre: document.getElementById("json-pre"),
+    status: document.getElementById("form-status"),
     save: document.getElementById("save-combo"),
     deleteButton: document.getElementById("delete-combo"),
+    menu: document.getElementById("menu"),
     fatal: document.getElementById("fatal")
   };
+
+  // ---------- DOM helpers: every string reaches the page as a text node ----------
+
+  var PROPS = { hidden: 1, disabled: 1, checked: 1, value: 1, type: 1, title: 1, draggable: 1, placeholder: 1 };
+  function h(tag, props, kids) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (name) {
+      var value = props[name];
+      if (value === undefined || value === null) { return; }
+      if (name === "class") { node.className = value; }
+      else if (name === "text") { node.textContent = value; }
+      else if (name.indexOf("on") === 0) { node.addEventListener(name.slice(2), value); }
+      else if (PROPS[name]) { node[name] = value; }
+      else { node.setAttribute(name, String(value)); }
+    });
+    (kids || []).forEach(function (kid) {
+      if (kid === null || kid === undefined || kid === false) { return; }
+      node.appendChild(typeof kid === "string" ? h("span", { text: kid }) : kid);
+    });
+    return node;
+  }
+  function all(root, selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); }
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function str(value) { return value === undefined || value === null ? "" : String(value); }
+  function isExplicit(s) { return s === "round-robin" || s === "quota-aware-round-robin"; }
+  function strategyInfo(s) {
+    for (var i = 0; i < STRATEGIES.length; i++) { if (STRATEGIES[i][0] === (s || "round-robin")) { return STRATEGIES[i]; } }
+    return [s, s, "", "?"];
+  }
+  function strategyName(s) { return strategyInfo(s)[1]; }
+  function sortKeys(v) {
+    if (Array.isArray(v)) { return v.map(sortKeys); }
+    if (v && typeof v === "object") {
+      var out = {};
+      Object.keys(v).sort().forEach(function (k) { out[k] = sortKeys(v[k]); });
+      return out;
+    }
+    return v;
+  }
+
+  function providerLabel(p) { return String(p || "").replace(/^openai-compatible-/, ""); }
+  var COLOR_FIXED = { claude: "c1", codex: "c2", kiro: "c3", gemini: "c4", antigravity: "c4", xai: "c5", meta: "c6" };
+  function providerColor(p) {
+    if (!p) { return "c0"; }
+    if (COLOR_FIXED[p]) { return COLOR_FIXED[p]; }
+    var n = 0;
+    for (var i = 0; i < p.length; i++) { n = (n * 31 + p.charCodeAt(i)) % 997; }
+    return "c" + (1 + (n % 6));
+  }
+  function poolLabel(id) {
+    if (!id) { return ""; }
+    var pools = targets ? targets.pools : [];
+    for (var i = 0; i < pools.length; i++) { if (pools[i].id === id && pools[i].label) { return pools[i].label; } }
+    return String(id).replace(/^auto-/, "").replace(/-/g, " ");
+  }
+  function labelFrom(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i].label || id; } }
+    return id;
+  }
+  function accountLabel(id) { return labelFrom(targets ? targets.accounts : [], id); }
+  function connectionLabel(id) { return labelFrom(targets ? targets.connections : [], id); }
+
+  // ---------- API ----------
 
   function deriveAPIBase() {
     var path = window.location.pathname;
@@ -357,10 +535,12 @@ th { font-weight: 600; }
     });
   }
 
+  function isAuthError(error) { return Boolean(error) && (error.status === 401 || error.status === 403); }
+
   function handleError(error) {
-    if (error && (error.status === 401 || error.status === 403)) {
+    if (isAuthError(error)) {
       clearTargets();
-    localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STORAGE_KEY);
       key = "";
       el.app.hidden = true;
       el.keyPanel.hidden = false;
@@ -369,139 +549,33 @@ th { font-weight: 600; }
       el.keyInput.focus();
       return;
     }
-    var message = error && error.message ? error.message : "Request failed";
-    setNotice(el.notice, message, "error");
+    setNotice(el.notice, (error && error.message) ? error.message : "Request failed", "error");
   }
 
   function loadCombos() {
-    setNotice(el.notice, "");
     el.loading.hidden = false;
-    el.empty.hidden = true;
-    el.tableWrap.hidden = true;
     return api("GET").then(function (data) {
-      combos = (data && data.combos) || [];
-      renderTable();
+      combos = ((data && data.combos) || []).slice().sort(function (a, b) { return str(a.name) < str(b.name) ? -1 : 1; });
+      if (selected && !findCombo(selected)) { selected = null; }
+      renderList();
+      if (el.editorPanel.hidden) { renderDetail(); }
     }).catch(handleError).then(function () {
       el.loading.hidden = true;
     });
   }
 
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
+  function findCombo(name) {
+    for (var i = 0; i < combos.length; i++) { if (combos[i].name === name) { return combos[i]; } }
+    return null;
   }
 
-  function isExplicit(strategy) {
-    return strategy === "round-robin" || strategy === "quota-aware-round-robin";
-  }
-
-  function cell(row, text, label) {
-    var td = document.createElement("td");
-    td.setAttribute("data-label", label);
-    td.textContent = text;
-    row.appendChild(td);
-    return td;
-  }
-
-  function memberSummary(combo, member) {
-    var comboAccount = combo.accountStrategy || "inherit";
-    var text = member.provider ? member.model + " (" + member.provider + ")" : member.model;
-    text += " | account strategy: " + (member.accountStrategy || ("combo (" + comboAccount + ")"));
-    text += " | accountPool (eligibility): " + (member.accountPool || "none");
-    if (member.accountId) { text += " | pinned account (accountId): " + member.accountId; }
-    if (member.connectionId) { text += " | pinned connection (connectionId): " + member.connectionId; }
-    text += " | quotaPool (observation): " + (member.quotaPool || "none");
-    return text;
-  }
-
-  function renderTable() {
-    el.rows.textContent = "";
-    if (!combos.length) {
-      el.empty.hidden = false;
-      el.tableWrap.hidden = true;
-      return;
-    }
-    el.empty.hidden = true;
-    el.tableWrap.hidden = false;
-
-    combos.forEach(function (combo) {
-      var row = document.createElement("tr");
-      cell(row, combo.name, "Name");
-      cell(row, combo.strategy || "round-robin", "Member strategy");
-      cell(row, combo.accountStrategy || "inherit", "Account strategy");
-
-      var membersCell = document.createElement("td");
-      membersCell.setAttribute("data-label", "Members");
-      (combo.members || []).forEach(function (member) {
-        var line = document.createElement("div");
-        line.className = "member-line";
-        line.textContent = memberSummary(combo, member);
-        membersCell.appendChild(line);
-      });
-      row.appendChild(membersCell);
-
-      var affinityOn = !(combo && combo.sessionAffinity === false);
-      cell(row, affinityOn ? ("on" + (combo.ttl ? ", ttl " + combo.ttl : "")) : "off", "Affinity");
-      cell(row, combo.enabled === false ? "no" : "yes", "Enabled");
-
-      var actionsCell = document.createElement("td");
-      actionsCell.setAttribute("data-label", "Actions");
-      var actions = document.createElement("div");
-      actions.className = "actions";
-      var edit = document.createElement("button");
-      edit.type = "button";
-      edit.className = "small";
-      edit.textContent = "Edit";
-      edit.addEventListener("click", function () { openEditor(combo); });
-      actions.appendChild(edit);
-      actionsCell.appendChild(actions);
-      row.appendChild(actionsCell);
-
-      el.rows.appendChild(row);
-    });
-  }
-
-  function addField(row, caption, hint, control) {
-    var label = document.createElement("label");
-    var span = document.createElement("span");
-    span.textContent = caption;
-    label.appendChild(span);
-    if (hint) {
-      var note = document.createElement("small");
-      note.className = "hint";
-      note.textContent = hint;
-      label.appendChild(note);
-    }
-    label.appendChild(control);
-    row.appendChild(label);
-    return control;
-  }
-
-  function textInput(className, value) {
-    var input = document.createElement("input");
-    input.type = "text";
-    input.className = className;
-    input.value = value || "";
-    return input;
-  }
-
-  function selectInput(className, options, value) {
-    var select = document.createElement("select");
-    select.className = className;
-    options.forEach(function (pair) {
-      var option = document.createElement("option");
-      option.value = pair[0];
-      option.textContent = pair[1];
-      select.appendChild(option);
-    });
-    select.value = value || "";
-    return select;
-  }
+  // ---------- inventory: accounts, connections (with models) and pools ----------
 
   function clearTargets() {
     targetsGeneration++;
     targets = null;
     targetsPending = false;
-    Array.prototype.slice.call(el.members.querySelectorAll(".member")).forEach(function (row) { refreshPinOptions(row); });
+    refreshAllRows();
   }
 
   function loadTargets() {
@@ -510,24 +584,98 @@ th { font-weight: 600; }
     var generation = targetsGeneration;
     targetsApi().then(function (data) {
       if (generation !== targetsGeneration) { return; }
-      targets = { accounts: (data && data.accounts) || [], connections: (data && data.connections) || [] };
+      targets = {
+        accounts: (data && data.accounts) || [],
+        connections: (data && data.connections) || [],
+        pools: (data && data.pools) || []
+      };
     }).catch(function (error) {
       if (generation !== targetsGeneration) { return; }
       targets = null;
-      if (error && (error.status === 401 || error.status === 403)) { handleError(error); return; }
-      setNotice(el.notice, "Pin targets unavailable: " + ((error && error.message) || "request failed") + ". Saved pins are preserved; new pin choices need targets.", "error");
+      if (isAuthError(error)) { handleError(error); return; }
+      setNotice(el.notice, "Model, pool and account lists are unavailable (" + ((error && error.message) || "request failed") + "). Saved values are kept; new choices need the lists.", "error");
     }).then(function () {
       if (generation !== targetsGeneration) { return; }
       targetsPending = false;
-      Array.prototype.slice.call(el.members.querySelectorAll(".member")).forEach(function (row) { refreshPinOptions(row); });
+      refreshAllRows();
+      if (el.editorPanel.hidden) { renderDetail(); }
     });
   }
 
-  function pinOption(value, text) {
-    var option = document.createElement("option");
-    option.value = value;
-    option.textContent = text;
-    return option;
+  function refreshAllRows() {
+    all(el.members, ".member").forEach(function (row) {
+      refreshProviderOptions(row);
+      refreshPoolOptions(row);
+      refreshPinOptions(row);
+      refreshTags(row);
+    });
+    refreshStatus();
+  }
+
+  function providers() {
+    var seen = {};
+    var out = [];
+    if (!targets) { return out; }
+    targets.connections.concat(targets.pools).forEach(function (item) {
+      if (item.provider && !seen[item.provider]) { seen[item.provider] = true; out.push(item.provider); }
+    });
+    return out.sort();
+  }
+
+  // fillSelect rebuilds a select and keeps its value. A value missing from the new list (a saved
+  // id the inventory does not report right now) stays selected under a label that says so.
+  function fillSelect(select, options, current, missingLabel) {
+    select.textContent = "";
+    var seen = {};
+    options.forEach(function (pair) {
+      if (seen[pair[0]]) { return; }
+      seen[pair[0]] = true;
+      select.appendChild(h("option", { value: pair[0], text: pair[1] }));
+    });
+    if (current && !seen[current]) {
+      select.appendChild(h("option", { value: current, text: missingLabel(current) }));
+    }
+    select.value = current;
+  }
+
+  // rowValue returns the saved member value the first time a control is filled and the
+  // control's own value afterwards, so a refresh never undoes an operator's choice.
+  function rowValue(row, cls, saved) {
+    if (!row["_init_" + cls]) {
+      row["_init_" + cls] = true;
+      return saved(row._original);
+    }
+    return row.querySelector("." + cls).value;
+  }
+
+  function refreshProviderOptions(row) {
+    var current = rowValue(row, "member-provider", function (m) { return str(m.provider); });
+    var options = [["", "Any provider"]];
+    providers().forEach(function (p) { options.push([p, providerLabel(p)]); });
+    fillSelect(row.querySelector(".member-provider"), options, current, function (v) { return providerLabel(v) + " (saved)"; });
+  }
+
+  function poolsFor(provider) {
+    var pools = targets ? targets.pools : [];
+    return pools.filter(function (p) { return !provider || !p.provider || p.provider === provider; });
+  }
+
+  function refreshPoolOptions(row) {
+    var provider = row.querySelector(".member-provider").value;
+    var account = rowValue(row, "member-account-pool", function (m) { return str(m.accountPool); });
+    var quota = rowValue(row, "member-pool", function (m) {
+      var q = str(m.quotaPool);
+      if (q && q === str(m.accountPool)) { return SAME; }
+      if (!q && !m.accountPool && !m.model) { return SAME; }
+      return q;
+    });
+    var pools = poolsFor(provider);
+    var accountOptions = [["", "No pool"]];
+    pools.forEach(function (p) { accountOptions.push([p.id, "Pool: " + poolLabel(p.id)]); });
+    fillSelect(row.querySelector(".member-account-pool"), accountOptions, account, function (v) { return "Pool: " + poolLabel(v) + " (not reported)"; });
+    var quotaOptions = [[SAME, "Same as account pool"], ["", "Not scored"]];
+    pools.forEach(function (p) { quotaOptions.push([p.id, poolLabel(p.id)]); });
+    fillSelect(row.querySelector(".member-pool"), quotaOptions, quota, function (v) { return poolLabel(v) + " (not reported)"; });
   }
 
   function refreshPinOptions(row) {
@@ -535,104 +683,559 @@ th { font-weight: 600; }
     var provider = row.querySelector(".member-provider").value.trim();
     var acctSel = row.querySelector(".member-account-pin");
     var connSel = row.querySelector(".member-connection-pin");
-    if (!acctSel || !connSel) { return; }
     // Seed the saved selection once; subsequent blanks are explicit selections.
-    var curAcct = row._pinsInitialized ? acctSel.value : String(row._original.accountId || "");
-    var curConn = row._pinsInitialized ? connSel.value : String(row._original.connectionId || "");
+    var curAcct = row._pinsInitialized ? acctSel.value : str(row._original.accountId);
+    var curConn = row._pinsInitialized ? connSel.value : str(row._original.connectionId);
     row._pinsInitialized = true;
     var accounts = targets ? targets.accounts : [];
     var connections = targets ? targets.connections : [];
     function modelOK(c) { return !model || (Array.isArray(c.models) && c.models.indexOf(model) >= 0); }
     function provOK(p) { return !provider || !p || p === provider; }
-    acctSel.textContent = "";
-    acctSel.appendChild(pinOption("", "no account pin"));
-    var seenAcct = {};
+    function missing(cur, saved) { return cur + " (" + (cur === saved ? "saved" : "selected") + " pin — unavailable for this model/provider)"; }
+    var acctOptions = [["", "No pin: any account in the pool"]];
     accounts.forEach(function (a) {
-      if (!a.id || seenAcct[a.id]) { return; }
+      if (!a.id || !provOK(a.provider)) { return; }
       var supported = connections.some(function (c) { return c.accountId === a.id && provOK(c.provider || a.provider) && modelOK(c); });
-      if (!supported || !provOK(a.provider)) { return; }
-      seenAcct[a.id] = true;
-      acctSel.appendChild(pinOption(String(a.id), (a.label || a.id) + " (" + a.id + ")"));
+      if (supported) { acctOptions.push([String(a.id), (a.label || a.id) + " (" + a.id + ")"]); }
     });
-    if (curAcct && !seenAcct[curAcct]) { acctSel.appendChild(pinOption(curAcct, curAcct + " (" + (curAcct === String(row._original.accountId || "") ? "saved" : "selected") + " pin — unavailable for this model/provider)")); seenAcct[curAcct] = true; }
-    acctSel.value = curAcct;
-    connSel.textContent = "";
-    connSel.appendChild(pinOption("", "no connection pin"));
-    var seenConn = {};
+    fillSelect(acctSel, acctOptions, curAcct, function (v) { return missing(v, str(row._original.accountId)); });
+    var connOptions = [["", "No pin"]];
     connections.forEach(function (c) {
-      if (!c.id || seenConn[c.id] || !provOK(c.provider) || !modelOK(c)) { return; }
-      seenConn[c.id] = true;
-      var suffix = "";
-      if (c.disabled) { suffix += " — disabled"; }
-      if (c.unavailable) { suffix += " — unavailable"; }
-      connSel.appendChild(pinOption(String(c.id), (c.label || c.id) + " (" + c.id + ")" + suffix));
+      if (!c.id || !provOK(c.provider) || !modelOK(c)) { return; }
+      var suffix = (c.disabled ? " — disabled" : "") + (c.unavailable ? " — unavailable" : "");
+      connOptions.push([String(c.id), (c.label || c.id) + " (" + c.id + ")" + suffix]);
     });
-    if (curConn && !seenConn[curConn]) { connSel.appendChild(pinOption(curConn, curConn + " (" + (curConn === String(row._original.connectionId || "") ? "saved" : "selected") + " pin — unavailable for this model/provider)")); seenConn[curConn] = true; }
-    connSel.value = curConn;
+    fillSelect(connSel, connOptions, curConn, function (v) { return missing(v, str(row._original.connectionId)); });
+  }
+
+  // ---------- list ----------
+
+  function comboMatches(combo) {
+    var q = el.search.value.trim().toLowerCase();
+    if (filter === "failover" && combo.strategy !== "failover") { return false; }
+    if (filter === "rotating" && combo.strategy === "failover") { return false; }
+    if (filter === "disabled" && combo.enabled !== false) { return false; }
+    if (!q) { return true; }
+    if (str(combo.name).toLowerCase().indexOf(q) >= 0) { return true; }
+    return (combo.members || []).some(function (m) { return str(m.model).toLowerCase().indexOf(q) >= 0; });
+  }
+
+  // A combo named "<prefix>/<base>" mirrors the combo "<base>". Combos can't nest, so the mirror
+  // is a full copy; these helpers only detect and repair drift between the two.
+  function baseName(name) { var i = str(name).lastIndexOf("/"); return i < 0 ? "" : name.slice(i + 1); }
+  function baseOf(name) { var b = baseName(name); var c = b ? findCombo(b) : null; return c && c.name !== name ? c : null; }
+  function mirrorsOf(name) { return combos.filter(function (c) { return baseName(c.name) === name && c.name !== name; }); }
+  function routingShape(c) {
+    var copy = clone(c || {});
+    delete copy.name;
+    delete copy.enabled;
+    copy.strategy = copy.strategy || "round-robin";
+    copy.sessionAffinity = copy.sessionAffinity !== false;
+    if (!copy.accountStrategy) { delete copy.accountStrategy; }
+    if (!copy.ttl) { delete copy.ttl; }
+    return JSON.stringify(sortKeys(copy));
+  }
+  function inSync(a, b) { return routingShape(a) === routingShape(b); }
+
+  function renderFilters() {
+    el.filters.textContent = "";
+    [["all", "All"], ["failover", "Failover"], ["rotating", "Rotating"], ["disabled", "Disabled"]].forEach(function (f) {
+      el.filters.appendChild(h("button", {
+        type: "button", class: "chip", "aria-pressed": String(filter === f[0]), text: f[1],
+        onclick: function () { filter = f[0]; renderFilters(); renderList(); }
+      }));
+    });
+  }
+
+  function renderList() {
+    el.list.textContent = "";
+    el.empty.hidden = combos.length > 0;
+    var groups = {};
+    var order = [];
+    combos.filter(comboMatches).forEach(function (c) {
+      var i = str(c.name).lastIndexOf("/");
+      var g = i < 0 ? "" : c.name.slice(0, i + 1);
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(c);
+    });
+    order.sort();
+    order.forEach(function (g) {
+      el.list.appendChild(h("div", { class: "group", text: (g ? g + " mirrors" : "Combos") + " · " + groups[g].length }));
+      groups[g].forEach(function (c) {
+        var n = (c.members || []).length;
+        var base = baseOf(c.name);
+        var synced = base ? inSync(c, base) : false;
+        el.list.appendChild(h("button", {
+          type: "button", class: "row" + (c.enabled === false ? " off" : ""), "aria-current": String(selected === c.name), "data-name": c.name,
+          onclick: function () { selectCombo(c.name); }
+        }, [
+          h("span", { class: "ico", text: strategyInfo(c.strategy)[3], title: strategyName(c.strategy) }),
+          h("span", { class: "txt" }, [
+            h("span", { class: "nm", text: c.name }),
+            h("span", { class: "meta", text: strategyName(c.strategy) + " · " + n + (n === 1 ? " member" : " members") + (c.enabled === false ? " · disabled" : "") })
+          ]),
+          base ? h("span", { class: "sync " + (synced ? "ok" : "diff"), title: (synced ? "In sync with " : "Differs from ") + base.name }) : null
+        ]));
+      });
+    });
+    if (combos.length && !order.length) { el.list.appendChild(h("p", { class: "mute", text: "Nothing matches." })); }
+  }
+
+  function selectCombo(name) {
+    if (!el.editorPanel.hidden) { closeEditor(); }
+    selected = name;
+    renderList();
+    renderDetail();
+    var current = el.list.querySelector(".row[aria-current=true]");
+    if (current && current.scrollIntoView) { current.scrollIntoView({ block: "nearest" }); }
+  }
+
+  // ---------- detail ----------
+
+  function memberTags(combo, m) {
+    var tags = [];
+    if (m.accountPool) { tags.push(["pool · " + poolLabel(m.accountPool), ""]); }
+    else if (!m.accountId && !m.connectionId) { tags.push(["no pool · any credential", ""]); }
+    if (m.accountId) { tags.push(["📌 " + accountLabel(m.accountId), "accent"]); }
+    if (m.connectionId) { tags.push(["📌 " + connectionLabel(m.connectionId), "accent"]); }
+    if (m.accountStrategy && m.accountStrategy !== str(combo.accountStrategy)) {
+      var overrides = isExplicit(combo.accountStrategy) && !isExplicit(m.accountStrategy);
+      tags.push(["accounts: " + ACCOUNT_LABEL[m.accountStrategy] + (overrides ? " (overrides combo)" : ""), "warn"]);
+    }
+    if (combo.strategy === "quota-aware-round-robin") {
+      if (m.quotaPool && m.quotaPool !== m.accountPool) { tags.push(["scored from " + poolLabel(m.quotaPool), ""]); }
+      if (!m.quotaPool) { tags.push(["not quota-scored", "warn"]); }
+    }
+    if (m.weight && (combo.strategy === "weighted-round-robin" || combo.strategy === "quota-aware-round-robin")) { tags.push(["weight " + m.weight, ""]); }
+    if (/^openai\//.test(str(m.model)) || /priority/.test(str(m.model))) { tags.push(["💳 paid API lane", "warn"]); }
+    return tags;
+  }
+
+  function memberCard(combo, m, index, extra) {
+    var tags = memberTags(combo, m).concat(extra || []);
+    return h("div", { class: "mcard" }, [
+      h("span", { class: "num", text: String(index + 1) }),
+      h("div", { class: "body" }, [
+        h("div", { class: "model", text: m.model }),
+        h("div", { class: "tags" }, [
+          h("span", { class: "prov" }, [h("span", { class: "dot " + providerColor(m.provider) }), h("span", { text: m.provider ? providerLabel(m.provider) : "any provider" })])
+        ].concat(tags.map(function (t) { return h("span", { class: "tag " + t[1], text: t[0] }); })))
+      ])
+    ]);
+  }
+
+  function renderDetail() {
+    var combo = selected ? findCombo(selected) : null;
+    el.detail.textContent = "";
+    el.placeholder.hidden = Boolean(combo);
+    el.detail.hidden = !combo;
+    if (!combo) { return; }
+    var members = combo.members || [];
+    var affinityOn = combo.sessionAffinity !== false;
+    var fallbacks = members.filter(function (m) { return m.role === "fallback"; }).length;
+
+    el.detail.appendChild(h("div", { class: "dhead" }, [
+      h("h2", { text: combo.name }),
+      h("span", { class: "pill " + (combo.enabled === false ? "off" : "on"), text: combo.enabled === false ? "disabled" : "enabled" }),
+      h("span", { class: "sp" }),
+      h("button", { type: "button", class: "btn", text: "Duplicate", onclick: function () { duplicate(combo); } }),
+      h("button", { type: "button", class: "btn primary", text: "Edit", onclick: function () { openEditor(combo); } })
+    ]));
+
+    function stat(k, v, d) { return h("div", { class: "stat" }, [h("div", { class: "k", text: k }), h("div", { class: "v", text: v }), h("div", { class: "d", text: d })]); }
+    el.detail.appendChild(h("div", { class: "stats" }, [
+      stat("Strategy", strategyName(combo.strategy), strategyInfo(combo.strategy)[2]),
+      stat("Members", String(members.length), fallbacks ? fallbacks + " fallback only" : "all primary"),
+      stat("Accounts", ACCOUNT_LABEL[str(combo.accountStrategy)] || str(combo.accountStrategy), isExplicit(combo.accountStrategy) ? "picked inside each member's pool" : "CPA picks the credential"),
+      stat("Session affinity", affinityOn ? "On · " + (combo.ttl || "1h") : "Off", affinityOn ? "conversations stick to one member" : "every request is routed fresh")
+    ]));
+
+    var base = baseOf(combo.name);
+    if (base) {
+      var ok = inSync(combo, base);
+      el.detail.appendChild(h("div", { class: "banner" + (ok ? " ok" : "") }, [
+        h("span", { class: "sp", text: ok ? "Mirror of " + base.name + ". In sync." : "Mirror of " + base.name + ", and it differs. Combos can't nest, so this copy doesn't follow " + base.name + " on its own." }),
+        ok ? null : h("button", { type: "button", class: "btn small", text: "Sync from " + base.name, onclick: function () { syncMany(base, [combo]); } })
+      ]));
+    }
+    var mirrors = mirrorsOf(combo.name);
+    if (mirrors.length) {
+      var stale = mirrors.filter(function (m) { return !inSync(m, combo); });
+      var names = function (list) { return list.map(function (m) { return m.name; }).join(", "); };
+      el.detail.appendChild(h("div", { class: "banner" + (stale.length ? "" : " ok") }, [
+        h("span", { class: "sp", text: "Mirrored as " + names(mirrors) + (stale.length ? ". Out of sync: " + names(stale) + "." : ". All in sync.") }),
+        stale.length ? h("button", { type: "button", class: "btn small", text: "Sync " + (stale.length === 1 ? stale[0].name : stale.length + " mirrors"), onclick: function () { syncMany(combo, stale); } }) : null
+      ]));
+    }
+
+    var card = h("div", { class: "card" });
+    if (combo.strategy === "failover") {
+      card.appendChild(h("h2", { text: "Failover order" }));
+      card.appendChild(h("p", { class: "hint", text: "Requests go to the first healthy member." }));
+      var list = h("div", { class: "mlist" });
+      members.forEach(function (m, i) {
+        if (i > 0) { list.appendChild(h("div", { class: "arrow", text: "if it fails or runs out of quota" })); }
+        list.appendChild(memberCard(combo, m, i, i === members.length - 1 && members.length > 1 ? [["last resort", ""]] : null));
+      });
+      card.appendChild(list);
+    } else {
+      card.appendChild(h("h2", { text: "Rotation" }));
+      card.appendChild(h("p", { class: "hint", text: STRATEGY_HINT[combo.strategy || "round-robin"] || "" }));
+      var primaries = [];
+      var backups = [];
+      members.forEach(function (m, i) { (m.role === "fallback" ? backups : primaries).push([m, i]); });
+      var weighted = combo.strategy === "weighted-round-robin" || !combo.strategy || combo.strategy === "round-robin";
+      var total = 0;
+      primaries.forEach(function (p) { total += combo.strategy === "weighted-round-robin" && Number(p[0].weight) > 0 ? Number(p[0].weight) : 1; });
+      var grid = h("div", { class: "mgrid" });
+      primaries.forEach(function (p) {
+        var cardEl = memberCard(combo, p[0], p[1]);
+        if (weighted && total > 0) {
+          var w = combo.strategy === "weighted-round-robin" && Number(p[0].weight) > 0 ? Number(p[0].weight) : 1;
+          var pct = Math.round(100 * w / total);
+          var bar = h("span", { style: "width:" + pct + "%" });
+          cardEl.querySelector(".body").appendChild(h("div", { class: "share", title: pct + "% of requests" }, [bar]));
+          cardEl.querySelector(".tags").appendChild(h("span", { class: "tag", text: "≈" + pct + "% of requests" }));
+        }
+        grid.appendChild(cardEl);
+      });
+      card.appendChild(grid);
+      if (backups.length) {
+        card.appendChild(h("div", { class: "sublabel", text: "Fallback: used only when every primary fails" }));
+        var bgrid = h("div", { class: "mgrid" });
+        backups.forEach(function (p) { bgrid.appendChild(memberCard(combo, p[0], p[1])); });
+        card.appendChild(bgrid);
+      }
+    }
+    el.detail.appendChild(card);
+    el.detail.appendChild(h("details", { class: "raw" }, [
+      h("summary", { text: "Raw JSON" }),
+      h("pre", { text: JSON.stringify(combo, null, 2) })
+    ]));
+  }
+
+  // ---------- mirrors ----------
+
+  function mirrorCopy(source, target) {
+    var copy = clone(source);
+    copy.name = target.name;
+    if (target.enabled === undefined) { delete copy.enabled; } else { copy.enabled = target.enabled; }
+    return copy;
+  }
+
+  function putAndVerify(combo) {
+    return api("PUT", combo.name, combo).then(function () { return api("GET", combo.name); }).then(function (stored) {
+      var diffs = diffCombo(combo, stored || {});
+      if (diffs.length) { throw new ApiError(0, combo.name + ": the read-back differs from what was sent (" + diffs.join(", ") + ")"); }
+      return stored;
+    });
+  }
+
+  function syncChain(source, list, done) {
+    var chain = Promise.resolve();
+    list.forEach(function (t) {
+      chain = chain.then(function () { return putAndVerify(mirrorCopy(source, t)).then(function () { done.push(t.name); }); });
+    });
+    return chain;
+  }
+
+  function syncMany(source, list) {
+    if (busy) { return; }
+    busy = true;
+    var done = [];
+    syncChain(source, list, done).then(function () {
+      setNotice(el.notice, "Synced " + done.join(", ") + " from " + source.name + " and read back.", "success");
+    }).catch(function (error) {
+      if (isAuthError(error)) { handleError(error); return; }
+      setNotice(el.notice, "Sync stopped: " + ((error && error.message) || "request failed") + (done.length ? ". Already synced: " + done.join(", ") : ""), "error");
+    }).then(function () {
+      busy = false;
+      return loadCombos();
+    });
+  }
+
+  // ---------- editor ----------
+
+  function renderTiles() {
+    el.tiles.textContent = "";
+    STRATEGIES.forEach(function (s) {
+      el.tiles.appendChild(h("button", {
+        type: "button", class: "tile", "data-v": s[0], "aria-pressed": String(strategy === s[0]),
+        onclick: function () { setStrategy(s[0]); }
+      }, [h("div", { class: "t", text: s[1] }), h("div", { class: "d", text: s[2] })]));
+    });
+  }
+
+  function setStrategy(value) {
+    strategy = value;
+    renderTiles();
+    el.membersHint.textContent = STRATEGY_HINT[value] || "";
+    all(el.members, ".member").forEach(function (row) { refreshWeight(row); refreshTags(row); });
+    refreshStatus();
+  }
+
+  function renderTTL() {
+    var value = el.ttl.value.trim();
+    if (!ttlCustom) {
+      ttlCustom = !TTL_PRESETS.some(function (p) { return p[0] === value; }) && value !== "1h";
+    }
+    el.ttlPills.textContent = "";
+    TTL_PRESETS.forEach(function (p) {
+      var on = !ttlCustom && (value === p[0] || (p[0] === "" && value === "1h"));
+      el.ttlPills.appendChild(h("button", {
+        type: "button", "data-ttl": p[0], "aria-pressed": String(on), text: p[1], disabled: !el.affinity.checked,
+        onclick: function () { ttlCustom = false; el.ttl.value = p[0]; renderTTL(); refreshStatus(); }
+      }));
+    });
+    el.ttlPills.appendChild(h("button", {
+      type: "button", "data-ttl": "custom", "aria-pressed": String(ttlCustom), text: "Custom", disabled: !el.affinity.checked,
+      onclick: function () { ttlCustom = true; renderTTL(); el.ttl.focus(); }
+    }));
+    el.ttl.hidden = !ttlCustom;
+    el.ttl.disabled = !el.affinity.checked;
+  }
+
+  // modelCatalog groups every model the inventory reports by provider, plus models used by
+  // existing combos that no connection reports (typos, openai-compatible aliases, retired ids).
+  function modelCatalog(excludeRow) {
+    var byProvider = {};
+    var known = {};
+    (targets ? targets.connections : []).forEach(function (c) {
+      if (!c.provider) { return; }
+      byProvider[c.provider] = byProvider[c.provider] || {};
+      (c.models || []).forEach(function (m) { byProvider[c.provider][m] = true; known[m] = true; });
+    });
+    var out = Object.keys(byProvider).sort().map(function (p) { return { provider: p, label: providerLabel(p), models: Object.keys(byProvider[p]).sort() }; });
+    var used = {};
+    combos.forEach(function (c) { (c.members || []).forEach(function (m) { if (m.model && !known[m.model]) { used[m.model] = true; } }); });
+    all(el.members, ".member").forEach(function (row) {
+      var v = row === excludeRow ? "" : row.querySelector(".member-model").value.trim();
+      if (v && !known[v]) { used[v] = true; }
+    });
+    var usedList = Object.keys(used).sort();
+    if (usedList.length) { out.push({ provider: "", label: "Used in combos, not reported by a connection", models: usedList }); }
+    return out;
+  }
+
+  // openPicker lists the catalog. On focus it shows everything (the current value is marked);
+  // once the operator types, it filters by the typed text.
+  function openPicker(row, filtering) {
+    var input = row.querySelector(".member-model");
+    var pop = row.querySelector(".pop");
+    var q = filtering ? input.value.trim().toLowerCase() : "";
+    pop.textContent = "";
+    var shown = 0;
+    modelCatalog(row).forEach(function (g) {
+      var models = g.models.filter(function (m) { return !q || m.toLowerCase().indexOf(q) >= 0; });
+      if (!models.length) { return; }
+      pop.appendChild(h("div", { class: "pg" }, [g.provider ? h("span", { class: "dot " + providerColor(g.provider) }) : null, h("span", { text: g.label + " · " + models.length })]));
+      models.slice(0, 80).forEach(function (m) {
+        shown++;
+        pop.appendChild(h("button", {
+          type: "button", class: "it", text: m, tabindex: "-1", "aria-selected": String(m === input.value.trim()),
+          onmousedown: function (event) { event.preventDefault(); pickModel(row, m, g.provider); }
+        }));
+      });
+    });
+    if (!shown) { pop.appendChild(h("div", { class: "none", text: q ? "No reported model matches. It will be saved as typed." : "The model list isn't loaded." })); }
+    pop.hidden = false;
+  }
+
+  function pickModel(row, model, provider) {
+    row.querySelector(".member-model").value = model;
+    row.querySelector(".pop").hidden = true;
+    if (provider) {
+      var providerSelect = row.querySelector(".member-provider");
+      if (providerSelect.value !== provider) {
+        fillSelect(providerSelect, [["", "Any provider"]].concat(providers().map(function (p) { return [p, providerLabel(p)]; })), provider, providerLabel);
+        onProviderChange(row);
+      }
+    }
+    refreshPinOptions(row);
+    refreshTags(row);
+    refreshStatus();
+  }
+
+  function onProviderChange(row) {
+    refreshPoolOptions(row);
+    refreshPinOptions(row);
+    // In a combo that pins accounts, a provider with exactly one pool gets it preselected.
+    var poolSelect = row.querySelector(".member-account-pool");
+    var effective = row.querySelector(".member-account-strategy").value || el.accountStrategy.value;
+    var provider = row.querySelector(".member-provider").value;
+    var own = poolsFor(provider).filter(function (p) { return p.provider === provider; });
+    if (provider && isExplicit(effective) && own.length === 1 && poolSelect.value !== own[0].id) {
+      poolSelect.value = own[0].id;
+    } else if (poolSelect.value && poolsFor(provider).every(function (p) { return p.id !== poolSelect.value; })) {
+      poolSelect.value = "";
+    }
+    onPoolChange(row);
+  }
+
+  // onPoolChange keeps the member valid when a pool is picked or cleared: the plugin rejects a
+  // pool without a pinning strategy, and a pinning strategy without a pool or a pin.
+  function onPoolChange(row) {
+    var pool = row.querySelector(".member-account-pool").value;
+    var memberStrategy = row.querySelector(".member-account-strategy");
+    var pinned = Boolean(row.querySelector(".member-account-pin").value || row.querySelector(".member-connection-pin").value);
+    var comboStrategy = el.accountStrategy.value;
+    if (!pinned) {
+      if (pool && !isExplicit(memberStrategy.value || comboStrategy)) {
+        memberStrategy.value = isExplicit(comboStrategy) ? "" : "quota-aware-round-robin";
+      }
+      if (!pool && isExplicit(memberStrategy.value || comboStrategy)) { memberStrategy.value = "inherit"; }
+      if (pool && memberStrategy.value === "inherit" && isExplicit(comboStrategy)) { memberStrategy.value = ""; }
+    }
+    refreshTags(row);
+    refreshStatus();
+  }
+
+  function refreshWeight(row) {
+    var on = strategy === "weighted-round-robin" || strategy === "quota-aware-round-robin";
+    row.querySelector(".member-weight").disabled = !on;
+    row.querySelector(".weight-help").textContent = on ? "Blank means 1." : "Only Weighted and Quota-aware use weights.";
+  }
+
+  function refreshTags(row) {
+    var box = row.querySelector(".mtags");
+    box.textContent = "";
+    var m = collectMember(row);
+    var tags = [];
+    if (m.accountId) { tags.push(["📌 account " + accountLabel(m.accountId), "accent"]); }
+    if (m.connectionId) { tags.push(["📌 connection " + connectionLabel(m.connectionId), "accent"]); }
+    if (m.accountStrategy && m.accountStrategy !== el.accountStrategy.value) { tags.push(["accounts: " + (ACCOUNT_LABEL[m.accountStrategy] || m.accountStrategy), "warn"]); }
+    if (m.weight && !row.querySelector(".member-weight").disabled) { tags.push(["weight " + m.weight, ""]); }
+    if (m.quotaPool && m.quotaPool !== m.accountPool) { tags.push(["scored from " + poolLabel(m.quotaPool), ""]); }
+    tags.forEach(function (t) { box.appendChild(h("span", { class: "tag " + t[1], text: t[0] })); });
+  }
+
+  function field(caption, control, help) {
+    return h("div", { class: "field" }, [
+      h("label", { class: "lbl", text: caption }),
+      control,
+      help ? (typeof help === "string" ? h("div", { class: "help", text: help }) : help) : null
+    ]);
+  }
+
+  function select(cls, options, value, label) {
+    var s = h("select", { class: cls, "aria-label": label });
+    fillSelect(s, options, value || "", function (v) { return v; });
+    return s;
   }
 
   function addMemberRow(member) {
     member = member || {};
-    var row = document.createElement("div");
-    row.className = "member";
-    row.setAttribute("role", "group");
+    var row = h("div", { class: "member", role: "group" });
     // The loaded member is kept so fields this editor does not show survive a save.
     row._original = clone(member);
 
-    var model = textInput("member-model", member.model);
-    model.required = true;
-    addField(row, "Model", "", model);
-    addField(row, "Provider (optional)", "", textInput("member-provider", member.provider));
+    var model = h("input", { type: "text", class: "member-model", value: str(member.model), placeholder: "Pick or type a model", spellcheck: "false", "aria-label": "Model" });
+    var pop = h("div", { class: "pop", role: "listbox" });
+    pop.hidden = true;
+    model.addEventListener("focus", function () { openPicker(row, false); });
+    model.addEventListener("click", function () { if (pop.hidden) { openPicker(row, false); } });
+    model.addEventListener("input", function () { openPicker(row, true); refreshStatus(); });
+    model.addEventListener("blur", function () { setTimeout(function () { pop.hidden = true; }, 150); });
+    model.addEventListener("keydown", function (event) { if (event.key === "Escape" || event.key === "Enter") { pop.hidden = true; } });
+    model.addEventListener("change", function () { refreshPinOptions(row); refreshTags(row); refreshStatus(); });
 
-    var weight = document.createElement("input");
-    weight.type = "number";
-    weight.min = "0.001";
-    weight.step = "any";
-    weight.className = "member-weight";
-    weight.value = member.weight ? String(member.weight) : "";
-    addField(row, "Weight (blank for default)", "", weight);
+    var provider = h("select", { class: "member-provider", "aria-label": "Provider" });
+    provider.addEventListener("change", function () { onProviderChange(row); });
 
-    addField(row, "Role", "", selectInput("member-role", [["", "default (primary)"], ["primary", "primary"], ["fallback", "fallback"]], member.role));
+    var roleOptions = member.role === "primary" ? [["primary", "Primary"], ["fallback", "Fallback"]] : [["", "Primary"], ["fallback", "Fallback"]];
+    var role = select("member-role", roleOptions, member.role, "Role");
+    role.addEventListener("change", refreshStatus);
 
-    addField(row, "Member account strategy", "Blank follows the combo account strategy. inherit leaves this member to CPA core with no pin.", selectInput("member-account-strategy", [
-      ["", "use combo account strategy"],
-      ["inherit", "inherit"],
-      ["round-robin", "round-robin"],
-      ["quota-aware-round-robin", "quota-aware-round-robin"]
-    ], member.accountStrategy));
-    addField(row, "Account pool (accountPool)", "eligibility: the only accounts this member may be pinned to. Required for round-robin and quota-aware-round-robin without a pin; with a pin it is an additional intersection.", textInput("member-account-pool", member.accountPool));
+    var accountPool = h("select", { class: "member-account-pool", "aria-label": "Account pool" });
+    accountPool.addEventListener("change", function () { onPoolChange(row); });
 
-    var accountPin = selectInput("member-account-pin", [["", "no account pin"]], member.accountId);
-    var connectionPin = selectInput("member-connection-pin", [["", "no connection pin"]], member.connectionId);
-    addField(row, "Pinned account (accountId)", "optional: pin overrides inherit — an unavailable pinned target may fall through to the next member, never to another account. Choosing this clears the connection pin.", accountPin);
-    addField(row, "Pinned connection (connectionId)", "optional: pin overrides inherit — an unavailable pinned target may fall through to the next member, never to another connection. Choosing this clears the account pin.", connectionPin);
-    // Only an explicit user change clears the other pin; programmatic refresh never does.
-    accountPin.addEventListener("change", function () { if (accountPin.value) { connectionPin.value = ""; } });
-    connectionPin.addEventListener("change", function () { if (connectionPin.value) { accountPin.value = ""; } });
-    model.addEventListener("change", function () { refreshPinOptions(row); });
-    row.querySelector(".member-provider").addEventListener("change", function () { refreshPinOptions(row); });
-    refreshPinOptions(row);
-    loadTargets();
+    var more = h("button", { type: "button", class: "more", "aria-expanded": "false", text: "More ▾" });
+    var remove = h("button", { type: "button", class: "iconbtn member-remove", "aria-label": "Remove member", title: "Remove member", text: "✕", onclick: function () { row.remove(); renumber(); refreshStatus(); } });
 
-    addField(row, "Observation pool (quotaPool)", "scoring only: never grants or limits account eligibility.", textInput("member-pool", member.quotaPool));
-
-    var actions = document.createElement("div");
-    actions.className = "member-actions";
-    [["↑", "Move member up", function () { moveMember(row, -1); }],
-     ["↓", "Move member down", function () { moveMember(row, 1); }],
-     ["Remove", "Remove member", function () { row.remove(); refreshMemberButtons(); }]
-    ].forEach(function (spec) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "small";
-      button.textContent = spec[0];
-      button.setAttribute("aria-label", spec[1]);
-      button.addEventListener("click", spec[2]);
-      actions.appendChild(button);
+    var grip = h("span", { class: "grip", title: "Drag to reorder", "aria-hidden": "true", text: "⋮⋮" });
+    grip.addEventListener("mousedown", function () { row.draggable = true; });
+    row.addEventListener("dragstart", function () { dragRow = row; row.className = "member dragging"; });
+    row.addEventListener("dragend", function () {
+      row.draggable = false;
+      dragRow = null;
+      all(el.members, ".member").forEach(function (r) { r.className = "member"; });
+      renumber();
+      refreshStatus();
     });
-    row.appendChild(actions);
+    row.addEventListener("dragover", function (event) {
+      if (!dragRow || dragRow === row) { return; }
+      event.preventDefault();
+      var box = row.getBoundingClientRect();
+      row._dropAfter = event.clientY > box.top + box.height / 2;
+      row.className = "member " + (row._dropAfter ? "drop-after" : "drop-before");
+    });
+    row.addEventListener("dragleave", function () { if (row !== dragRow) { row.className = "member"; } });
+    row.addEventListener("drop", function (event) {
+      event.preventDefault();
+      if (!dragRow || dragRow === row) { return; }
+      el.members.insertBefore(dragRow, row._dropAfter ? row.nextElementSibling : row);
+    });
+
+    row.appendChild(h("div", { class: "mrow" }, [
+      grip,
+      h("span", { class: "order", text: "1" }),
+      h("div", { class: "picker" }, [model, pop]),
+      provider, role, accountPool, more, remove
+    ]));
+    row.appendChild(h("div", { class: "mtags" }));
+
+    var memberStrategy = select("member-account-strategy", [
+      ["", "Same as combo"],
+      ["inherit", "CPA default (no pinning)"],
+      ["round-robin", "Round-robin across the pool"],
+      ["quota-aware-round-robin", "Quota-aware across the pool"]
+    ], member.accountStrategy, "Account strategy for this member");
+    memberStrategy.addEventListener("change", function () { refreshTags(row); refreshStatus(); });
+
+    var weight = h("input", { type: "number", class: "member-weight", value: member.weight ? String(member.weight) : "", placeholder: "1", "aria-label": "Weight", min: "0.001", step: "any" });
+    weight.addEventListener("input", function () { refreshTags(row); refreshStatus(); });
+
+    var accountPin = h("select", { class: "member-account-pin", "aria-label": "Pin to account" });
+    var connectionPin = h("select", { class: "member-connection-pin", "aria-label": "Pin to connection" });
+    // Only an explicit operator change clears the other pin; programmatic refresh never does.
+    accountPin.addEventListener("change", function () { if (accountPin.value) { connectionPin.value = ""; } refreshTags(row); refreshStatus(); });
+    connectionPin.addEventListener("change", function () { if (connectionPin.value) { accountPin.value = ""; } refreshTags(row); refreshStatus(); });
+
+    var quotaPool = h("select", { class: "member-pool", "aria-label": "Score quota from" });
+    quotaPool.addEventListener("change", function () { refreshTags(row); refreshStatus(); });
+
+    var adv = h("div", { class: "adv" }, [
+      field("Account strategy for this member", memberStrategy, null),
+      field("Weight", weight, h("div", { class: "help weight-help" })),
+      field("Pin to account", accountPin, null),
+      field("Pin to connection", connectionPin, null),
+      h("div", { class: "help full", text: "A pin locks this member to one account or connection, and it overrides CPA default. If the pin is unavailable the request moves to the next member, never to another account." }),
+      field("Score quota from", quotaPool, "Only affects quota scoring. Never changes which accounts are allowed."),
+      h("div", { class: "field" }, [
+        h("span", { class: "lbl", text: "Order" }),
+        h("div", { class: "moves" }, [
+          h("button", { type: "button", class: "btn small move-up", text: "↑ Move up", onclick: function () { moveMember(row, -1); } }),
+          h("button", { type: "button", class: "btn small move-down", text: "↓ Move down", onclick: function () { moveMember(row, 1); } })
+        ])
+      ])
+    ]);
+    adv.hidden = true;
+    row.appendChild(adv);
+    more.addEventListener("click", function () {
+      adv.hidden = !adv.hidden;
+      more.setAttribute("aria-expanded", String(!adv.hidden));
+      more.textContent = adv.hidden ? "More ▾" : "Less ▴";
+    });
+
     el.members.appendChild(row);
-    refreshMemberButtons();
+    refreshProviderOptions(row);
+    refreshPoolOptions(row);
+    refreshPinOptions(row);
+    refreshWeight(row);
+    refreshTags(row);
+    loadTargets();
+    renumber();
+    return row;
   }
 
   function moveMember(row, delta) {
@@ -641,36 +1244,58 @@ th { font-weight: 600; }
     } else if (delta > 0 && row.nextElementSibling) {
       el.members.insertBefore(row.nextElementSibling, row);
     }
-    refreshMemberButtons();
+    renumber();
+    refreshStatus();
   }
 
-  function refreshMemberButtons() {
-    var rows = Array.prototype.slice.call(el.members.querySelectorAll(".member"));
+  function renumber() {
+    var rows = all(el.members, ".member");
     rows.forEach(function (row, index) {
-      var buttons = row.querySelectorAll(".member-actions button");
-      buttons[0].disabled = index === 0;
-      buttons[1].disabled = index === rows.length - 1;
+      row.querySelector(".order").textContent = String(index + 1);
+      row.querySelector(".move-up").disabled = index === 0;
+      row.querySelector(".move-down").disabled = index === rows.length - 1;
     });
+    el.memberCount.textContent = String(rows.length);
   }
 
-  function openEditor(combo) {
-    editingName = combo ? combo.name : null;
-    editingCombo = combo ? clone(combo) : null;
-    el.editorHeading.textContent = combo ? ("Edit " + combo.name) : "New combo";
+  function openEditor(combo, asNew) {
+    var existing = Boolean(combo) && !asNew;
+    editingName = existing ? combo.name : null;
+    editingCombo = existing ? clone(combo) : null;
+    el.editorHeading.textContent = combo ? combo.name : "New combo";
+    el.crumbMode.textContent = existing ? "edit" : "new";
     el.name.value = combo ? combo.name : "";
-    el.name.disabled = Boolean(combo);
-    el.strategy.value = (combo && combo.strategy) || "round-robin";
+    el.name.disabled = existing;
+    el.nameHelp.hidden = existing;
     el.accountStrategy.value = (combo && combo.accountStrategy) || "inherit";
     el.affinity.checked = !(combo && combo.sessionAffinity === false);
     el.ttl.value = (combo && combo.ttl) || "";
+    ttlCustom = false;
     el.enabled.checked = !(combo && combo.enabled === false);
     el.members.textContent = "";
-    var members = (combo && combo.members && combo.members.length) ? combo.members : [{}];
-    members.forEach(addMemberRow);
-    el.deleteButton.hidden = !combo;
-    setNotice(el.editorError, "");
     el.editorPanel.hidden = false;
-    el.name.focus();
+    var members = (combo && combo.members && combo.members.length) ? combo.members : [{}];
+    members.forEach(function (m) { addMemberRow(m); });
+    el.deleteButton.hidden = !existing;
+    var mirrors = existing ? mirrorsOf(combo.name) : [];
+    el.mirrorSync.hidden = !mirrors.length;
+    if (mirrors.length) {
+      el.mirrorApply.checked = mirrors.every(function (m) { return inSync(m, combo); });
+      el.mirrorText.textContent = "Also apply these changes to " + mirrors.map(function (m) { return m.name; }).join(", ") + ". Combos can't nest, so a mirror is a copy and won't follow this one on its own.";
+    }
+    setNotice(el.editorError, "");
+    setNotice(el.notice, "");
+    renderTTL();
+    setStrategy((combo && combo.strategy) || "round-robin");
+    el.placeholder.hidden = true;
+    el.detail.hidden = true;
+    if (!existing) { el.name.focus(); }
+  }
+
+  function duplicate(combo) {
+    var copy = clone(combo);
+    copy.name = combo.name + "-copy";
+    openEditor(copy, true);
   }
 
   function closeEditor() {
@@ -678,42 +1303,46 @@ th { font-weight: 600; }
     editingCombo = null;
     el.editorPanel.hidden = true;
     setNotice(el.editorError, "");
+    renderDetail();
   }
 
-  function setOrDelete(target, field, value) {
+  function setOrDelete(target, name, value) {
     if (value === "" || value === undefined || value === null) {
-      delete target[field];
+      delete target[name];
     } else {
-      target[field] = value;
+      target[name] = value;
     }
+  }
+
+  function collectMember(row) {
+    var member = row._original ? clone(row._original) : {};
+    member.model = row.querySelector(".member-model").value.trim();
+    setOrDelete(member, "provider", row.querySelector(".member-provider").value.trim());
+    var weight = row.querySelector(".member-weight").value.trim();
+    setOrDelete(member, "weight", weight === "" ? "" : Number(weight));
+    setOrDelete(member, "role", row.querySelector(".member-role").value);
+    setOrDelete(member, "accountStrategy", row.querySelector(".member-account-strategy").value);
+    var pool = row.querySelector(".member-account-pool").value.trim();
+    setOrDelete(member, "accountPool", pool);
+    setOrDelete(member, "accountId", row.querySelector(".member-account-pin").value.trim());
+    setOrDelete(member, "connectionId", row.querySelector(".member-connection-pin").value.trim());
+    var quota = row.querySelector(".member-pool").value;
+    setOrDelete(member, "quotaPool", quota === SAME ? pool : quota.trim());
+    return member;
   }
 
   // collectCombo starts from the combo as loaded and overwrites only what the form owns, so an
   // untouched save sends back exactly what the server holds.
   function collectCombo() {
     var original = editingCombo || {};
-    var members = Array.prototype.slice.call(el.members.querySelectorAll(".member")).map(function (row) {
-      var member = row._original ? clone(row._original) : {};
-      member.model = row.querySelector(".member-model").value.trim();
-      setOrDelete(member, "provider", row.querySelector(".member-provider").value.trim());
-      var weight = row.querySelector(".member-weight").value.trim();
-      setOrDelete(member, "weight", weight === "" ? "" : Number(weight));
-      setOrDelete(member, "role", row.querySelector(".member-role").value);
-      setOrDelete(member, "accountStrategy", row.querySelector(".member-account-strategy").value);
-      setOrDelete(member, "accountPool", row.querySelector(".member-account-pool").value.trim());
-      setOrDelete(member, "accountId", row.querySelector(".member-account-pin").value.trim());
-      setOrDelete(member, "connectionId", row.querySelector(".member-connection-pin").value.trim());
-      setOrDelete(member, "quotaPool", row.querySelector(".member-pool").value.trim());
-      return member;
-    });
     var combo = clone(original);
     combo.name = el.name.value.trim();
-    combo.strategy = el.strategy.value;
+    combo.strategy = strategy;
     // An omitted accountStrategy already means inherit, so do not add the key on an untouched save.
     var account = el.accountStrategy.value;
     if (account === "inherit" && !original.accountStrategy) { account = ""; }
     setOrDelete(combo, "accountStrategy", account);
-    combo.members = members;
+    combo.members = all(el.members, ".member").map(collectMember);
     if (!(el.affinity.checked && editingCombo && original.sessionAffinity === undefined)) {
       combo.sessionAffinity = el.affinity.checked;
     }
@@ -725,29 +1354,48 @@ th { font-weight: 600; }
     return combo;
   }
 
-  // validateCombo mirrors the server's accountPool rule so the operator sees it before saving.
-  // quotaPool never satisfies it: it is an observation pool, not an eligibility boundary.
+  // validateCombo mirrors the plugin's own rules so problems show before saving. "Score quota
+  // from" (quotaPool) never satisfies the account pool rule: it only shapes scoring.
   function validateCombo(combo) {
-    if (!combo.members.length) { return "Add at least one member."; }
-    for (var i = 0; i < combo.members.length; i++) {
-      var member = combo.members[i];
-      var effective = member.accountStrategy || combo.accountStrategy || "";
+    var issues = [];
+    if (!combo.name) { issues.push("Give the combo a name."); }
+    else if (/[?#]/.test(combo.name)) { issues.push("The name can't contain ? or #."); }
+    else if (!editingName && findCombo(combo.name)) { issues.push("A combo named " + combo.name + " already exists."); }
+    if (combo.ttl && !/^([0-9]+(\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$/.test(combo.ttl)) { issues.push("Affinity duration " + combo.ttl + " isn't a duration like 30m or 2h."); }
+    if (!combo.members.length) { issues.push("Add at least one member."); }
+    combo.members.forEach(function (member, i) {
       var label = "Member " + (i + 1) + (member.model ? " (" + member.model + ")" : "");
+      var effective = member.accountStrategy || combo.accountStrategy || "";
       var pinned = Boolean(member.accountId || member.connectionId);
-      if (member.accountId && member.connectionId) {
-        return label + " sets both accountId and connectionId pins. Choose one pin only.";
-      }
+      if (!member.model) { issues.push(label + " needs a model."); return; }
+      if (member.weight !== undefined && !(member.weight > 0)) { issues.push(label + ": weight must be a positive number."); }
+      if (member.accountId && member.connectionId) { issues.push(label + " pins both an account and a connection. Choose one pin only."); }
       if (isExplicit(effective) && !member.accountPool && !pinned) {
-        return label + " uses account strategy " + effective + " and needs an accountPool or a pin. quotaPool is observation only and cannot stand in for it.";
+        issues.push(label + " picks accounts (" + ACCOUNT_LABEL[effective] + ") but has no account pool (accountPool) or pin. Choose a pool, or set its account strategy to CPA default. Score quota from (quotaPool) doesn't count.");
       }
       if (!isExplicit(effective) && member.accountPool && !pinned) {
-        return label + " sets an accountPool but its effective account strategy is " + (effective || "inherit") + ". Pick round-robin or quota-aware-round-robin, set a pin (pin plus pool is an extra intersection), or clear accountPool.";
+        issues.push(label + " has an account pool (accountPool), but its account strategy is CPA default, which ignores pools. Choose a pool-based account strategy, or clear the pool.");
       }
-    }
-    return "";
+    });
+    return issues;
   }
 
-  function str(value) { return value === undefined || value === null ? "" : String(value); }
+  function refreshStatus() {
+    if (el.editorPanel.hidden) { return; }
+    var combo = collectCombo();
+    var issues = validateCombo(combo);
+    el.jsonPre.textContent = JSON.stringify(combo, null, 2);
+    el.enabledLabel.textContent = el.enabled.checked ? "Enabled. Listed in /v1/models." : "Disabled. Hidden and not routed.";
+    if (issues.length) {
+      el.status.className = "status bad";
+      el.status.textContent = "⚠ " + (issues.length === 1 ? "" : issues.length + " issues. ") + issues[0];
+    } else {
+      el.status.className = "status ok";
+      var changed = !editingCombo || JSON.stringify(sortKeys(combo)) !== JSON.stringify(sortKeys(editingCombo));
+      el.status.textContent = changed ? "Ready to save." : "No changes yet.";
+    }
+    el.save.disabled = busy || issues.length > 0;
+  }
 
   // diffCombo lists the fields where the stored combo differs from what was sent.
   function diffCombo(sent, stored) {
@@ -764,8 +1412,8 @@ th { font-weight: 600; }
     check("members.length", sm.length, tm.length);
     sm.forEach(function (member, i) {
       var other = tm[i] || {};
-      ["model", "provider", "role", "quotaPool", "accountStrategy", "accountPool", "accountId", "connectionId"].forEach(function (field) {
-        check("members[" + i + "]." + field, str(member[field]), str(other[field]));
+      ["model", "provider", "role", "quotaPool", "accountStrategy", "accountPool", "accountId", "connectionId"].forEach(function (name) {
+        check("members[" + i + "]." + name, str(member[name]), str(other[name]));
       });
       check("members[" + i + "].weight", Number(member.weight || 0), Number(other.weight || 0));
     });
@@ -776,23 +1424,26 @@ th { font-weight: 600; }
     event.preventDefault();
     if (busy) { return; }
     var combo = collectCombo();
-    var problem = validateCombo(combo);
-    if (problem) {
-      setNotice(el.editorError, problem, "error");
+    var issues = validateCombo(combo);
+    if (issues.length) {
+      setNotice(el.editorError, issues[0], "error");
+      refreshStatus();
       return;
     }
     busy = true;
     el.save.disabled = true;
     setNotice(el.editorError, "");
     var wasEditing = Boolean(editingName);
-    var request = wasEditing
-      ? api("PUT", editingName, combo)
-      : api("POST", "", combo);
+    var mirrors = wasEditing && !el.mirrorSync.hidden && el.mirrorApply.checked ? mirrorsOf(editingName) : [];
+    var mirrored = [];
+    var saved = false;
+    var request = wasEditing ? api("PUT", editingName, combo) : api("POST", "", combo);
     request.then(function () {
       // Read the combo back instead of trusting the write response, so a server that drops a
       // field is visible here and not only at routing time.
       return api("GET", combo.name);
     }).then(function (stored) {
+      saved = true;
       var diffs = diffCombo(combo, stored || {});
       if (diffs.length) {
         editingName = combo.name;
@@ -802,32 +1453,45 @@ th { font-weight: 600; }
         setNotice(el.editorError, "Saved, but the read-back differs from what was sent (" + diffs.join(", ") + "). The server did not keep these values.", "error");
         return loadCombos();
       }
-      setNotice(el.notice, wasEditing ? "Combo updated and read back." : "Combo created and read back.", "success");
-      closeEditor();
-      return loadCombos();
+      return syncChain(stored, mirrors, mirrored).then(function () {
+        var text = wasEditing ? "Combo updated and read back." : "Combo created and read back.";
+        if (mirrored.length) { text += " Mirrored to " + mirrored.join(", ") + "."; }
+        selected = combo.name;
+        closeEditor();
+        setNotice(el.notice, text, "success");
+        return loadCombos();
+      });
     }).catch(function (error) {
-      if (error && (error.status === 401 || error.status === 403)) {
+      if (isAuthError(error)) {
         handleError(error);
         return;
       }
-      setNotice(el.editorError, (error && error.message) || "Save failed", "error");
+      var message = (error && error.message) || "Save failed";
+      if (saved) {
+        message = combo.name + " was saved, but mirroring stopped: " + message + (mirrored.length ? ". Already mirrored: " + mirrored.join(", ") : "");
+        editingName = combo.name;
+        el.name.disabled = true;
+        loadCombos();
+      }
+      setNotice(el.editorError, message, "error");
     }).then(function () {
       busy = false;
-      el.save.disabled = false;
+      refreshStatus();
     });
   }
 
   function deleteCombo() {
     if (!editingName || busy) { return; }
-    if (!window.confirm("Delete combo " + editingName + "?")) { return; }
+    if (!window.confirm("Delete combo " + editingName + "? Clients that call it will start failing.")) { return; }
     busy = true;
     el.deleteButton.disabled = true;
     api("DELETE", editingName).then(function () {
-      setNotice(el.notice, "Combo deleted.", "success");
+      selected = null;
       closeEditor();
+      setNotice(el.notice, "Combo deleted.", "success");
       return loadCombos();
     }).catch(function (error) {
-      if (error && (error.status === 401 || error.status === 403)) {
+      if (isAuthError(error)) {
         handleError(error);
         return;
       }
@@ -842,6 +1506,7 @@ th { font-weight: 600; }
     el.keyPanel.hidden = true;
     el.app.hidden = false;
     setNotice(el.keyError, "");
+    loadTargets();
     return loadCombos();
   }
 
@@ -864,9 +1529,10 @@ th { font-weight: 600; }
     localStorage.removeItem(STORAGE_KEY);
     key = "";
     combos = [];
-    el.rows.textContent = "";
-    el.tableWrap.hidden = true;
-    el.empty.hidden = true;
+    selected = null;
+    el.menu.open = false;
+    el.list.textContent = "";
+    el.detail.textContent = "";
     el.app.hidden = true;
     el.keyPanel.hidden = false;
     setNotice(el.keyError, "");
@@ -874,15 +1540,34 @@ th { font-weight: 600; }
   });
 
   document.getElementById("new-combo").addEventListener("click", function () { openEditor(null); });
-  document.getElementById("refresh").addEventListener("click", function () { clearTargets(); loadTargets(); loadCombos(); });
-  document.getElementById("add-member").addEventListener("click", function () { addMemberRow({}); });
+  document.getElementById("refresh").addEventListener("click", function () { setNotice(el.notice, ""); clearTargets(); loadTargets(); loadCombos(); });
+  document.getElementById("add-member").addEventListener("click", function () {
+    var row = addMemberRow({});
+    row.querySelector(".member-model").focus();
+    refreshStatus();
+  });
   document.getElementById("cancel-edit").addEventListener("click", closeEditor);
+  document.getElementById("crumb-back").addEventListener("click", closeEditor);
   el.form.addEventListener("submit", saveCombo);
   el.deleteButton.addEventListener("click", deleteCombo);
+  el.name.addEventListener("input", function () { el.editorHeading.textContent = el.name.value.trim() || "New combo"; refreshStatus(); });
+  el.accountStrategy.addEventListener("change", function () { all(el.members, ".member").forEach(refreshTags); refreshStatus(); });
+  el.affinity.addEventListener("change", function () { renderTTL(); refreshStatus(); });
+  el.enabled.addEventListener("change", refreshStatus);
+  el.ttl.addEventListener("input", refreshStatus);
+  el.search.addEventListener("input", renderList);
+  document.addEventListener("keydown", function (event) {
+    var tag = event.target && event.target.tagName;
+    if (event.key === "/" && tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") {
+      event.preventDefault();
+      el.search.focus();
+    }
+  });
 
+  renderFilters();
   apiBase = deriveAPIBase();
   if (!apiBase) {
-    showFatal("Cannot determine the management API path from this page URL. Open the Combos page from CPA's management UI.");
+    showFatal("Can't work out the management API path from this page's URL. Open Combos from CPA's management UI.");
     return;
   }
   key = localStorage.getItem(STORAGE_KEY) || "";

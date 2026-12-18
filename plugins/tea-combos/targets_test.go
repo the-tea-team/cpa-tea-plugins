@@ -64,6 +64,7 @@ func TestTargetsProjectionAllowlist(t *testing.T) {
 	var j struct {
 		Accounts    []map[string]any `json:"accounts"`
 		Connections []map[string]any `json:"connections"`
+		Pools       []map[string]any `json:"pools"`
 	}
 	if e := json.Unmarshal(r.Body, &j); e != nil {
 		t.Fatal(e)
@@ -84,6 +85,14 @@ func TestTargetsProjectionAllowlist(t *testing.T) {
 		if !reflect.DeepEqual(keys(a), map[string]bool{"id": true, "accountId": true, "provider": true, "label": true, "models": true, "disabled": true, "unavailable": true}) {
 			t.Fatalf("connection leakage %v", keys(a))
 		}
+	}
+	for _, p := range j.Pools {
+		if !reflect.DeepEqual(keys(p), map[string]bool{"id": true, "provider": true, "label": true}) {
+			t.Fatalf("pool leakage %v", keys(p))
+		}
+	}
+	if len(j.Pools) != len(snap.Pools) {
+		t.Fatalf("pools %d, want %d", len(j.Pools), len(snap.Pools))
 	}
 	if len(j.Accounts) != 4 || len(j.Connections) != 5 {
 		t.Fatalf("counts %d/%d", len(j.Accounts), len(j.Connections))

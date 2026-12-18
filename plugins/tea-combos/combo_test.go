@@ -73,7 +73,7 @@ func TestParseSeedConfigRejectsBadCombos(t *testing.T) {
 		{name: "unknown strategy", raw: "combos:\n  c:\n    strategy: weighted\n    members: [{model: m}]\n", want: "unknown strategy"},
 		{name: "duplicate names", raw: "combos:\n  - name: c\n    members: [{model: m}]\n  - name: c\n    members: [{model: n}]\n", want: "duplicate"},
 		{name: "empty model", raw: "combos:\n  c:\n    members: [{model: \"\"}]\n", want: "empty model"},
-		{name: "name with slash", raw: "combos:\n  a/b:\n    members: [{model: m}]\n", want: "must not contain"},
+		{name: "name with query mark", raw: "combos:\n  a?b:\n    members: [{model: m}]\n", want: "must not contain"},
 		{name: "bad ttl", raw: "combos:\n  c:\n    ttl: soon\n    members: [{model: m}]\n", want: "invalid ttl"},
 		{name: "negative ttl", raw: "combos:\n  c:\n    ttl: -1m\n    members: [{model: m}]\n", want: "must be positive"},
 		{name: "key name mismatch", raw: "combos:\n  c:\n    name: other\n    members: [{model: m}]\n", want: "does not match"},

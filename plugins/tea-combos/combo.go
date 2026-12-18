@@ -144,8 +144,12 @@ func (c Combo) Validate() error {
 	if c.Name == "" {
 		return fmt.Errorf("combo name is required")
 	}
-	if strings.Contains(c.Name, "/") {
-		return fmt.Errorf("combo name %q must not contain %q", c.Name, "/")
+	// "/" is allowed: CPA model ids routinely contain one (cmd/<alias>, openai/<slug>) and
+	// clients address such models by name, so a combo must be able to carry the same id.
+	// The price is that REST item paths (/combos/<name>) cannot address a slashed name; the
+	// management API still reaches it through ?name=.
+	if strings.ContainsAny(c.Name, "?#") {
+		return fmt.Errorf("combo name %q must not contain %q or %q", c.Name, "?", "#")
 	}
 	if _, err := normalizeStrategy(c.Strategy); err != nil {
 		return fmt.Errorf("combo %q: %w", c.Name, err)

@@ -26,9 +26,17 @@ type pinConnectionTarget struct {
 	Disabled    bool     `json:"disabled"`
 	Unavailable bool     `json:"unavailable"`
 }
+
+// pinPoolTarget lets the editor offer pools as a choice instead of a free-text id.
+type pinPoolTarget struct {
+	ID       string `json:"id"`
+	Provider string `json:"provider"`
+	Label    string `json:"label"`
+}
 type pinTargets struct {
 	Accounts    []pinAccountTarget    `json:"accounts"`
 	Connections []pinConnectionTarget `json:"connections"`
+	Pools       []pinPoolTarget       `json:"pools"`
 }
 
 type pinTargetsHandler struct{ source snapshotSource }
@@ -50,7 +58,10 @@ func (h pinTargetsHandler) HandleManagement(_ context.Context, req pluginapi.Man
 	if err != nil || snap.GeneratedAt.IsZero() || snap.GeneratedAt.After(now) || (maxAge > 0 && now.Sub(snap.GeneratedAt) > maxAge) {
 		return unavailable()
 	}
-	out := pinTargets{Accounts: make([]pinAccountTarget, 0, len(snap.Accounts)), Connections: make([]pinConnectionTarget, 0, len(snap.Credentials))}
+	out := pinTargets{Accounts: make([]pinAccountTarget, 0, len(snap.Accounts)), Connections: make([]pinConnectionTarget, 0, len(snap.Credentials)), Pools: make([]pinPoolTarget, 0, len(snap.Pools))}
+	for _, pool := range snap.Pools {
+		out.Pools = append(out.Pools, pinPoolTarget{ID: pool.ID, Provider: pool.Provider, Label: pool.Label})
+	}
 	for _, a := range snap.Accounts {
 		out.Accounts = append(out.Accounts, pinAccountTarget{ID: a.ID, Provider: a.Provider, Label: a.Label})
 	}
@@ -60,6 +71,7 @@ func (h pinTargetsHandler) HandleManagement(_ context.Context, req pluginapi.Man
 	}
 	sort.Slice(out.Accounts, func(i, j int) bool { return out.Accounts[i].ID < out.Accounts[j].ID })
 	sort.Slice(out.Connections, func(i, j int) bool { return out.Connections[i].ID < out.Connections[j].ID })
+	sort.Slice(out.Pools, func(i, j int) bool { return out.Pools[i].ID < out.Pools[j].ID })
 	return jsonResponse(http.StatusOK, out), nil
 }
 func (p *combosPlugin) targetSource() snapshotSource {

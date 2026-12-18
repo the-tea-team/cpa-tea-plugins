@@ -163,7 +163,7 @@ func TestManagementValidationFailures(t *testing.T) {
 		{"empty model", `{"name":"x","members":[{"model":""}]}`, "empty model"},
 		{"bad strategy", `{"name":"x","strategy":"random","members":[{"model":"good-model"}]}`, "unknown strategy"},
 		{"bad ttl", `{"name":"x","ttl":"soon","members":[{"model":"good-model"}]}`, "invalid ttl"},
-		{"name with slash", `{"name":"a/b","members":[{"model":"good-model"}]}`, "must not contain"},
+		{"name with query mark", `{"name":"a?b","members":[{"model":"good-model"}]}`, "must not contain"},
 		{"unknown field", `{"name":"x","members":[{"model":"good-model"}],"usage":1}`, "unknown field"},
 		{"trailing json", `{"name":"x","members":[{"model":"good-model"}]} {}`, "single JSON object"},
 	}
@@ -300,6 +300,36 @@ func TestManagementStoreWriteFailureSurfaces(t *testing.T) {
 	}
 	if message := errorMessage(t, resp); !strings.Contains(message, "combo state") {
 		t.Fatalf("error = %q, want the real write failure", message)
+	}
+}
+
+// TestManagementSlashNamesRoute proves a combo can carry a CPA model id that contains "/",
+// which is what the client-visible name needs (e.g. kr/claude-opus-5.5).
+func TestManagementSlashNamesRoute(t *testing.T) {
+	plugin := newManagementTestPlugin(t)
+	handler := comboAPIHandler{store: plugin.store}
+	name := "kr/claude-opus-5.5"
+	combo := Combo{Name: name, Strategy: StrategyFailover, Members: []Member{{Model: "claude-opus-5.5", Provider: "kiro"}}}
+	if resp := callAPI(handler, http.MethodPost, testComboCollection, nil, comboBody(t, combo)); resp.StatusCode != http.StatusCreated {
+		t.Fatalf("create status = %d; body=%s", resp.StatusCode, resp.Body)
+	}
+
+	route, err := plugin.RouteModel(nil, pluginapi.ModelRouteRequest{RequestedModel: name})
+	if err != nil {
+		t.Fatalf("RouteModel() error = %v", err)
+	}
+	if !route.Handled || route.Target != pluginID {
+		t.Fatalf("route = %#v, want handled by %s", route, pluginID)
+	}
+
+	// The name is unreachable as a REST item path, so ?name= must update and delete it.
+	query := url.Values{"name": {name}}
+	updated := Combo{Name: name, Strategy: StrategyFailover, Members: []Member{{Model: "claude-sonnet-5.5", Provider: "kiro"}}}
+	if resp := callAPI(handler, http.MethodPut, testComboCollection, query, comboBody(t, updated)); resp.StatusCode != http.StatusOK {
+		t.Fatalf("update status = %d; body=%s", resp.StatusCode, resp.Body)
+	}
+	if resp := callAPI(handler, http.MethodDelete, testComboCollection, query, nil); resp.StatusCode != http.StatusNoContent {
+		t.Fatalf("delete status = %d; body=%s", resp.StatusCode, resp.Body)
 	}
 }
 

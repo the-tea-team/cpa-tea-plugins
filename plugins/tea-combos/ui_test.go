@@ -29,7 +29,7 @@ func TestEmbeddedUIPreservesDefaultAffinity(t *testing.T) {
 func TestEmbeddedUIAccountStrategyControls(t *testing.T) {
 	page := string(uiHTML)
 	for _, want := range []string{
-		`<select id="combo-strategy" name="strategy">`,
+		`id="strategy-tiles"`,
 		`<select id="combo-account-strategy" name="accountStrategy">`,
 		"Member strategy",
 		"Account strategy",
@@ -38,6 +38,11 @@ func TestEmbeddedUIAccountStrategyControls(t *testing.T) {
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("page is missing %q", want)
+		}
+	}
+	for _, strategy := range []string{"failover", "round-robin", "quota-aware-round-robin", "weighted-round-robin"} {
+		if !strings.Contains(page, `["`+strategy+`", `) {
+			t.Errorf("member strategy %q has no tile", strategy)
 		}
 	}
 	options := selectOptions(t, page, "combo-account-strategy")
@@ -172,6 +177,13 @@ function makePage(store, opts) {
       { id: "conn-b1", accountId: "acct-b", provider: "codex", label: "B One", models: ["gpt-x"], disabled: false, unavailable: true },
       { id: "conn-c1", accountId: "acct-claude", provider: "claude", label: "Claude One", models: ["claude-y"], disabled: false, unavailable: false },
     ],
+    pools: [
+      { id: "codex-main", provider: "codex", label: "Codex main" },
+      { id: "codex-other", provider: "codex", label: "Codex other" },
+      { id: "claude-main", provider: "claude", label: "Claude main" },
+      { id: "pool-a", provider: "", label: "Pool A" },
+      { id: "stray", provider: "", label: "Stray" },
+    ],
   };
   const explicit = (s) => s === "round-robin" || s === "quota-aware-round-robin";
   function validate(c) {
@@ -214,6 +226,7 @@ function makePage(store, opts) {
     document: {
       getElementById: (id) => { if (!registry[id]) { throw new Error("no element #" + id); } return registry[id]; },
       createElement: (t) => new El(t),
+      addEventListener() {},
     },
     window: { location: { pathname: "/v0/resource/plugins/tea-combos/combos" }, confirm: () => true },
     localStorage: { getItem: () => "secret", setItem() {}, removeItem() {} },
@@ -225,8 +238,9 @@ function makePage(store, opts) {
 
 const submit = (page) => page.registry["combo-form"].listeners.submit[0]({ preventDefault() {} });
 const clickEdit = (page, index) => {
-  const row = page.registry["combo-rows"].children[index];
-  const edit = row.descendants().find((d) => d.tagName === "BUTTON" && d.textContent === "Edit");
+  const rows = page.registry["combo-list"].descendants().filter((d) => d.classes().includes("row"));
+  rows[index].listeners.click[0]();
+  const edit = page.registry["detail"].descendants().find((d) => d.tagName === "BUTTON" && d.textContent === "Edit");
   edit.listeners.click[0]();
 };
 const memberRows = (page) => page.registry["members"].children;
@@ -274,7 +288,7 @@ function seedCombo() {
     submit(page); await flush();
     const puts = page.requests.filter((r) => r.method === "PUT");
     const gets = page.requests.filter((r) => r.method === "GET" && r.name === "general");
-    out.edited = { sent: puts[0] && puts[0].body, putCount: puts.length, readbackGets: gets.length, stored: store[0], editorHidden: page.registry["editor-panel"].hidden, table: page.registry["combo-rows"].textContent, editorError: page.registry["editor-error"].textContent };
+    out.edited = { sent: puts[0] && puts[0].body, putCount: puts.length, readbackGets: gets.length, stored: store[0], editorHidden: page.registry["editor-panel"].hidden, table: page.registry["detail"].textContent, editorError: page.registry["editor-error"].textContent };
   }
 
   // 3. Client-side validation: explicit strategy without accountPool, and pool without strategy.
@@ -318,7 +332,7 @@ function seedCombo() {
     const evil = "<img src=x onerror=alert(1)>";
     const seed = seedCombo(); seed.name = evil; seed.members[0].model = evil; seed.members[0].accountPool = evil;
     const store = [seed]; const page = makePage(store); await flush();
-    out.escape = { table: page.registry["combo-rows"].textContent, hasEvil: page.registry["combo-rows"].textContent.includes(evil) };
+    out.escape = { table: page.registry["combo-list"].textContent, hasEvil: page.registry["combo-list"].textContent.includes(evil) };
     clickEdit(page, 0); await flush();
     out.escape.modelValue = field(memberRows(page)[0], "member-model").value;
     out.escape.poolValue = field(memberRows(page)[0], "member-account-pool").value;
@@ -570,7 +584,7 @@ func TestEmbeddedUIBehaviour(t *testing.T) {
 	out := runUIHarness(t)
 
 	t.Run("separate pool labels", func(t *testing.T) {
-		for _, want := range []string{"Account pool (accountPool)", "eligibility", "Observation pool (quotaPool)", "scoring only", "Member account strategy"} {
+		for _, want := range []string{"Pool: ", "Score quota from", "Only affects quota scoring", "Same as account pool", "Account strategy for this member"} {
 			if !strings.Contains(out.EditorText, want) {
 				t.Errorf("member editor lacks label text %q; got %q", want, out.EditorText)
 			}
@@ -650,7 +664,8 @@ func TestEmbeddedUIBehaviour(t *testing.T) {
 	t.Run("new combo", func(t *testing.T) {
 		want := map[string]any{
 			"name": "fresh", "strategy": "round-robin", "accountStrategy": "round-robin",
-			"members":         []any{map[string]any{"model": "m1", "accountPool": "pool-a"}},
+			// A new member scores quota from its account pool unless the operator picks otherwise.
+			"members":         []any{map[string]any{"model": "m1", "accountPool": "pool-a", "quotaPool": "pool-a"}},
 			"sessionAffinity": true, "enabled": true,
 		}
 		if !jsonEqual(out.Created.Sent, want) {
@@ -691,7 +706,7 @@ func TestEmbeddedUIBehaviour(t *testing.T) {
 		if out.Pins.Row1Acct != "acct-claude" {
 			t.Errorf("row1 account pin = %q", out.Pins.Row1Acct)
 		}
-		for _, want := range []string{"Pinned account (accountId)", "Pinned connection (connectionId)", "pin overrides"} {
+		for _, want := range []string{"Pin to account", "Pin to connection", "overrides CPA default"} {
 			if !strings.Contains(out.Pins.EditorText, want) {
 				t.Errorf("pin help missing %q", want)
 			}
