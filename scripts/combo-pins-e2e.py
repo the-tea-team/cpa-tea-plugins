@@ -389,8 +389,10 @@ def main():
         try:
             t = json.loads(body)
             conns = {c['id']: c for c in t['connections']}
-            proj_ok = (st200 == 200 and set(t) == {'accounts', 'connections'}
+            proj_ok = (st200 == 200 and set(t) == {'accounts', 'connections', 'pools'}
                        and all(set(a) == {'id', 'provider', 'label'} for a in t['accounts'])
+                       and isinstance(t['pools'], list)
+                       and all(set(p) == {'id', 'provider', 'label'} for p in t['pools'])
                        and all(set(c) == {'id', 'accountId', 'provider', 'label', 'models', 'disabled', 'unavailable'} for c in t['connections'])
                        and {a['id'] for a in t['accounts']} == {A, B} and set(conns) == set(ids.values())
                        and {conns[ids['high']]['accountId'], conns[ids['low']]['accountId']} == {A} and conns[ids['other']]['accountId'] == B
